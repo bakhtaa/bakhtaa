@@ -117,12 +117,12 @@ Here are some ideas to get you started:
 <div align="center">
 
 <img src="./dist/clochette.svg" alt="Clochette flying through my GitHub contributions">
-<img src="./dist/cluster-stars.svg" width="500" alt="njoum lil" />
+<img src="./dist/cluster-stars.svg"   width="100%" alt="njoum lil" />
 
 </div>
 
 
 ## Listening to:
-<img   width="100%" alt="image" src="https://github.com/user-attachments/assets/9f1967b8-571a-4025-aebd-ef6acb52e7f0" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/9f1967b8-571a-4025-aebd-ef6acb52e7f0" />
 
 
