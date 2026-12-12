@@ -10,8 +10,8 @@ const outputPath = path.join(__dirname, "../dist/cluster-stars.svg");
 // CONFIGURATION
 // ==========================================
 
-const WIDTH = 960;
-const HEIGHT = 640;
+const WIDTH = 1200;
+const HEIGHT = 375;
 const SEED = 20261212;
 
 const STAR_COUNTS = {
@@ -57,14 +57,14 @@ function starPosition() {
   const x = random() * WIDTH;
 
   // A broad, subtle diagonal stellar concentration.
-  const centerY = HEIGHT * 0.48 + (x - WIDTH / 2) * 0.12;
+ const centerY = HEIGHT * 0.48 + (x - WIDTH / 2) * 0.035;
 
   const concentrated = random() < 0.58;
 
   let y;
 
   if (concentrated) {
-    y = centerY + gaussian() * HEIGHT * 0.23;
+    y = centerY + gaussian() * HEIGHT * 0.30;
   } else {
     y = random() * HEIGHT;
   }
