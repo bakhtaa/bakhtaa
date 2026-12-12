@@ -117,6 +117,7 @@ Here are some ideas to get you started:
 <div align="center">
 
 <img src="./dist/clochette.svg" alt="Clochette flying through my GitHub contributions">
+<img src="cluster-stars.svg" alt="Clochette flying through my GitHub contributions">
 
 </div>
 
