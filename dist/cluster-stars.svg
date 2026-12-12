@@ -19,11 +19,12 @@
 
     <!-- Deep space background -->
 
-    <radialGradient id="sky" cx="50%" cy="45%" r="75%">
-      <stop offset="0%" stop-color="#151a25"/>
-      <stop offset="65%" stop-color="#090e19"/>
-      <stop offset="100%" stop-color="#050811"/>
-    </radialGradient>
+   <radialGradient id="sky" cx="50%" cy="45%" r="85%">
+  <stop offset="0%" stop-color="#1b2b45"/>
+  <stop offset="45%" stop-color="#14243b"/>
+  <stop offset="75%" stop-color="#0d1b30"/>
+  <stop offset="100%" stop-color="#091426"/>
+</radialGradient>
 
     <!-- Subtle atmospheric glow -->
 
