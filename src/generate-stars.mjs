@@ -10,8 +10,8 @@ const outputPath = path.join(__dirname, "../dist/cluster-stars.svg");
 // CONFIGURATION
 // ==========================================
 
-const WIDTH = 1200;
-const HEIGHT = 375;
+const WIDTH = 795;
+const HEIGHT = 105;
 const SEED = 20261212;
 
 const STAR_COUNTS = {
