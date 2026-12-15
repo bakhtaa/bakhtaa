@@ -1,236 +1,437 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outputPath = path.join(__dirname, "../dist/telescope.svg");
 
-const WIDTH = 760;
-const HEIGHT = 600;
+const outputPath = path.join(
+  __dirname,
+  "../dist/telescope-primary.md"
+);
 
-const CENTER_X = WIDTH / 2;
-const CENTER_Y = HEIGHT / 2;
+// ==================================================
+// 1. CONFIGURATION
+// ==================================================
 
-const MIRROR_RADIUS = 76;
+const SEGMENTS = 32;
 
-// Distance entre le centre du miroir central
-// et le centre de chacun des six miroirs extérieurs.
-const ORBIT_RADIUS = MIRROR_RADIUS * 2 + 3;
+const MIRROR_RADIUS = 42;
+const SUPPORT_RADIUS = 46;
+const ORBIT_RADIUS = 84;
+
+const BASE_RADIUS = 175;
+const RING_RADIUS = 255;
+
+const triangles = [];
 
 const mirrors = [
-  { x: CENTER_X, y: CENTER_Y, index: 0 }
+  { x: 0, y: 0, index: 0 }
 ];
 
 for (let i = 0; i < 6; i++) {
   const angle = (-90 + i * 60) * Math.PI / 180;
 
   mirrors.push({
-    x: CENTER_X + Math.cos(angle) * ORBIT_RADIUS,
-    y: CENTER_Y + Math.sin(angle) * ORBIT_RADIUS,
+    x: Math.cos(angle) * ORBIT_RADIUS,
+    y: Math.sin(angle) * ORBIT_RADIUS,
     index: i + 1
   });
 }
 
+// ==================================================
+// 2. STL UTILITIES
+// ==================================================
 
-function createMirror({ x, y, index }) {
-  return `
-    <g transform="translate(${x} ${y})">
-
-      <!-- Dark shadow around the segment -->
-      <circle
-        r="${MIRROR_RADIUS + 7}"
-        fill="#030912"
-        stroke="#25394b"
-        stroke-width="2"
-      />
-
-      <!-- Metallic bevel -->
-      <circle
-        r="${MIRROR_RADIUS + 3}"
-        fill="url(#metalGradient)"
-        stroke="#8499aa"
-        stroke-width="1.2"
-      />
-
-      <!-- Main optical surface -->
-      <circle
-        r="${MIRROR_RADIUS}"
-        fill="url(#mirrorGradient)"
-        stroke="#9aabba"
-        stroke-width="0.8"
-      />
-
-      <!-- Reflections restricted to the mirror surface -->
-      <g clip-path="url(#mirrorClip${index})">
-
-        <!-- Large soft reflection -->
-        <ellipse
-          cx="-15"
-          cy="-30"
-          rx="100"
-          ry="35"
-          transform="rotate(-32)"
-          fill="url(#reflectionGradient)"
-          opacity="0.65"
-        />
-
-        <!-- Secondary reflection -->
-        <ellipse
-          cx="40"
-          cy="25"
-          rx="80"
-          ry="18"
-          transform="rotate(-32)"
-          fill="#b9d0e0"
-          opacity="0.09"
-        />
-
-        <!-- Subtle curved highlight -->
-        <path
-          d="M -65 20
-             Q -15 -5 25 -22
-             Q 45 -30 68 -48"
-          fill="none"
-          stroke="#e1edf5"
-          stroke-width="2"
-          opacity="0.12"
-        />
-
-        <!-- Soft light variation -->
-        <circle
-          cx="-20"
-          cy="-20"
-          r="60"
-          fill="url(#surfaceLight)"
-          opacity="0.35"
-        />
-
-      </g>
-
-      <!-- Fine inner edge -->
-      <circle
-        r="${MIRROR_RADIUS - 5}"
-        fill="none"
-        stroke="#c4d5e2"
-        stroke-width="0.7"
-        opacity="0.17"
-      />
-
-    </g>
-  `;
+function fmt(value) {
+  return Number(value.toFixed(3)).toString();
 }
 
+function cross(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+}
 
-const clipPaths = mirrors.map(({ x, y, index }) => `
-  <clipPath id="mirrorClip${index}">
-    <circle
-      cx="${x}"
-      cy="${y}"
-      r="${MIRROR_RADIUS}"
-    />
-  </clipPath>
-`).join("");
+function normalize(v) {
+  const length = Math.hypot(...v) || 1;
+  return v.map(value => value / length);
+}
 
-const mirrorElements = mirrors.map(createMirror).join("");
+function addTriangle(a, b, c) {
+  const u = [
+    b[0] - a[0],
+    b[1] - a[1],
+    b[2] - a[2]
+  ];
 
-const svg = `
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="${WIDTH}"
-  height="${HEIGHT}"
-  viewBox="0 0 ${WIDTH} ${HEIGHT}"
->
+  const v = [
+    c[0] - a[0],
+    c[1] - a[1],
+    c[2] - a[2]
+  ];
 
- 
-<defs>
+  const normal = normalize(cross(u, v));
 
-  <!-- Dark blue background -->
-  <radialGradient id="backgroundGradient">
-    <stop offset="0%" stop-color="#172b40"/>
-    <stop offset="65%" stop-color="#0b1726"/>
-    <stop offset="100%" stop-color="#050c16"/>
-  </radialGradient>
+  triangles.push(`
+  facet normal ${normal.map(fmt).join(" ")}
+    outer loop
+      vertex ${a.map(fmt).join(" ")}
+      vertex ${b.map(fmt).join(" ")}
+      vertex ${c.map(fmt).join(" ")}
+    endloop
+  endfacet`);
+}
 
-  <!-- Metallic edge -->
-  <linearGradient
-    id="metalGradient"
-    x1="0"
-    y1="0"
-    x2="1"
-    y2="1"
-  >
-    <stop offset="0%" stop-color="#d4e0e9"/>
-    <stop offset="25%" stop-color="#536d82"/>
-    <stop offset="55%" stop-color="#1d3042"/>
-    <stop offset="80%" stop-color="#8196a8"/>
-    <stop offset="100%" stop-color="#26394c"/>
-  </linearGradient>
+function addQuad(a, b, c, d) {
+  addTriangle(a, b, c);
+  addTriangle(a, c, d);
+}
 
-  <!-- Reflective mirror surface -->
-  <radialGradient
-    id="mirrorGradient"
-    cx="48%"
-    cy="35%"
-    r="75%"
-  >
-    <stop offset="0%" stop-color="#8294a3"/>
-    <stop offset="35%" stop-color="#566b7d"/>
-    <stop offset="70%" stop-color="#293d50"/>
-    <stop offset="100%" stop-color="#111d2a"/>
-  </radialGradient>
+function addBox(vertices) {
+  const [a, b, c, d, e, f, g, h] = vertices;
 
-  <!-- Main reflection -->
-  <linearGradient
-    id="reflectionGradient"
-    x1="0"
-    y1="0"
-    x2="1"
-    y2="1"
-  >
-    <stop offset="0%" stop-color="#dceaf5" stop-opacity="0"/>
-    <stop offset="45%" stop-color="#dceaf5" stop-opacity="0.35"/>
-    <stop offset="60%" stop-color="#ffffff" stop-opacity="0.55"/>
-    <stop offset="100%" stop-color="#dceaf5" stop-opacity="0"/>
-  </linearGradient>
+  addQuad(a, d, c, b);
+  addQuad(e, f, g, h);
 
-  <!-- Soft light variation -->
-  <radialGradient id="surfaceLight">
-    <stop offset="0%" stop-color="#dceaf5" stop-opacity="0.35"/>
-    <stop offset="55%" stop-color="#a9c1d4" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="#7893aa" stop-opacity="0"/>
-  </radialGradient>
+  addQuad(a, b, f, e);
+  addQuad(b, c, g, f);
+  addQuad(c, d, h, g);
+  addQuad(d, a, e, h);
+}
 
-  <!-- Clipping areas for the seven mirrors -->
-  ${clipPaths}
+// ==================================================
+// 3. CYLINDERS ALONG THE Z AXIS
+// ==================================================
 
-</defs>
+function addCylinder(cx, cy, radius, z0, z1) {
+  for (let i = 0; i < SEGMENTS; i++) {
+    const a1 = i / SEGMENTS * Math.PI * 2;
+    const a2 = (i + 1) / SEGMENTS * Math.PI * 2;
 
+    const p1 = [
+      cx + Math.cos(a1) * radius,
+      cy + Math.sin(a1) * radius
+    ];
 
-  <!-- Background -->
-  <rect
-    width="${WIDTH}"
-    height="${HEIGHT}"
-    fill="url(#backgroundGradient)"
-  />
+    const p2 = [
+      cx + Math.cos(a2) * radius,
+      cy + Math.sin(a2) * radius
+    ];
 
-  <!-- Very subtle background stars -->
-  <g fill="#c7d9e8" opacity="0.32">
-    <circle cx="85" cy="95" r="1"/>
-    <circle cx="655" cy="110" r="1"/>
-    <circle cx="105" cy="470" r="0.8"/>
-    <circle cx="680" cy="455" r="1"/>
-    <circle cx="570" cy="65" r="0.7"/>
-    <circle cx="205" cy="535" r="0.8"/>
-    <circle cx="720" cy="300" r="0.7"/>
-  </g>
+    const b1 = [...p1, z0];
+    const b2 = [...p2, z0];
+    const t1 = [...p1, z1];
+    const t2 = [...p2, z1];
 
-  <!-- Seven primary mirror segments -->
-  ${mirrorElements}
+    addQuad(b1, b2, t2, t1);
 
-</svg>
-`;
+    addTriangle([cx, cy, z1], t1, t2);
+    addTriangle([cx, cy, z0], b2, b1);
+  }
+}
 
-fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, svg.trim(), "utf8");
+// ==================================================
+// 4. BEAM BETWEEN ANY TWO 3D POINTS
+// ==================================================
 
-console.log("Telescope SVG generated:", outputPath);
+function addBeam3D(p1, p2, width, height = width) {
+  const direction = normalize([
+    p2[0] - p1[0],
+    p2[1] - p1[1],
+    p2[2] - p1[2]
+  ]);
+
+  const reference = Math.abs(direction[1]) < 0.9
+    ? [0, 1, 0]
+    : [1, 0, 0];
+
+  const u = normalize(cross(direction, reference));
+  const v = normalize(cross(direction, u));
+
+  const offsetU = u.map(x => x * width / 2);
+  const offsetV = v.map(x => x * height / 2);
+
+  function point(origin, signU, signV) {
+    return [
+      origin[0] + signU * offsetU[0] + signV * offsetV[0],
+      origin[1] + signU * offsetU[1] + signV * offsetV[1],
+      origin[2] + signU * offsetU[2] + signV * offsetV[2]
+    ];
+  }
+
+  const vertices = [
+    point(p1, -1, -1),
+    point(p1,  1, -1),
+    point(p2,  1, -1),
+    point(p2, -1, -1),
+
+    point(p1, -1, 1),
+    point(p1,  1, 1),
+    point(p2,  1, 1),
+    point(p2, -1, 1)
+  ];
+
+  addBox(vertices);
+}
+
+// ==================================================
+// 5. CURVED C-RINGS
+// ==================================================
+
+function addCRing(y, radius, startAngle, endAngle) {
+  const steps = 48;
+
+  for (let i = 0; i < steps; i++) {
+    const a1 = (
+      startAngle +
+      (endAngle - startAngle) * i / steps
+    ) * Math.PI / 180;
+
+    const a2 = (
+      startAngle +
+      (endAngle - startAngle) * (i + 1) / steps
+    ) * Math.PI / 180;
+
+    const p1 = [
+      radius * Math.cos(a1),
+      y,
+      radius * Math.sin(a1)
+    ];
+
+    const p2 = [
+      radius * Math.cos(a2),
+      y,
+      radius * Math.sin(a2)
+    ];
+
+    addBeam3D(p1, p2, 18, 24);
+  }
+}
+
+// Two large C-shaped elevation supports.
+// The lower opening leaves room for the mount.
+
+addCRing(-105, RING_RADIUS, 35, 325);
+addCRing(105, RING_RADIUS, 35, 325);
+
+// Cross connections between the two C-rings.
+
+for (const angle of [35, 90, 150, 210, 270, 325]) {
+  const rad = angle * Math.PI / 180;
+
+  const pointA = [
+    RING_RADIUS * Math.cos(rad),
+    -105,
+    RING_RADIUS * Math.sin(rad)
+  ];
+
+  const pointB = [
+    RING_RADIUS * Math.cos(rad),
+    105,
+    RING_RADIUS * Math.sin(rad)
+  ];
+
+  addBeam3D(pointA, pointB, 12, 12);
+}
+
+// ==================================================
+// 6. BASE AND AZIMUTH SUPPORT
+// ==================================================
+
+addCylinder(0, 0, BASE_RADIUS, -235, -215);
+addCylinder(0, 0, 115, -215, -190);
+
+// Central support column.
+
+addCylinder(0, 0, 34, -215, -135);
+
+// Four support pillars.
+
+for (const x of [-85, 85]) {
+  for (const y of [-65, 65]) {
+    addCylinder(x, y, 12, -215, -135);
+  }
+}
+
+// Connections between base and C-rings.
+
+for (const y of [-105, 105]) {
+  addBeam3D(
+    [-115, y, -215],
+    [-190, y, -130],
+    24,
+    24
+  );
+
+  addBeam3D(
+    [115, y, -215],
+    [190, y, -130],
+    24,
+    24
+  );
+}
+
+// ==================================================
+// 7. PRIMARY MIRROR ASSEMBLY
+// ==================================================
+
+for (const mirror of mirrors) {
+  // Mechanical mirror cell.
+
+  addCylinder(
+    mirror.x,
+    mirror.y,
+    SUPPORT_RADIUS,
+    -18,
+    -7
+  );
+
+  // Optical mirror.
+
+  addCylinder(
+    mirror.x,
+    mirror.y,
+    MIRROR_RADIUS,
+    -7,
+    0
+  );
+}
+
+// Rear radial support beams.
+
+for (let i = 1; i <= 6; i++) {
+  addBeam3D(
+    [0, 0, -24],
+    [mirrors[i].x, mirrors[i].y, -24],
+    8,
+    8
+  );
+
+  const next = i === 6 ? 1 : i + 1;
+
+  addBeam3D(
+    [mirrors[i].x, mirrors[i].y, -24],
+    [mirrors[next].x, mirrors[next].y, -24],
+    6,
+    6
+  );
+}
+
+// ==================================================
+// 8. PRIMARY OPTICAL SUPPORT FRAME
+// ==================================================
+
+const frameRadius = 155;
+
+addCylinder(0, 0, frameRadius, -38, -30);
+
+for (let i = 0; i < 12; i++) {
+  const angle = i * Math.PI / 6;
+
+  const x = Math.cos(angle) * frameRadius;
+  const y = Math.sin(angle) * frameRadius;
+
+  addBeam3D(
+    [x, y, -35],
+    [x * 0.85, y * 0.85, 145],
+    7,
+    7
+  );
+}
+
+// ==================================================
+// 9. UPPER STRUCTURE AND SECONDARY MIRRORS
+// ==================================================
+
+const secondaryScale = 0.35;
+const secondaryCenters = [];
+
+for (const mirror of mirrors) {
+  const center = {
+    x: mirror.x * secondaryScale,
+    y: mirror.y * secondaryScale
+  };
+
+  secondaryCenters.push(center);
+
+  // Secondary support cell.
+
+  addCylinder(
+    center.x,
+    center.y,
+    16,
+    215,
+    222
+  );
+
+  // Secondary optical element.
+
+  addCylinder(
+    center.x,
+    center.y,
+    12,
+    222,
+    225
+  );
+
+  // Upper support connecting optical levels.
+
+  addBeam3D(
+    [mirror.x, mirror.y, 0],
+    [center.x, center.y, 215],
+    5,
+    5
+  );
+}
+
+// Upper framework.
+
+addCylinder(0, 0, 58, 200, 207);
+
+for (let i = 0; i < 6; i++) {
+  const a = secondaryCenters[i + 1];
+  const b = secondaryCenters[(i + 1) % 6 + 1];
+
+  addBeam3D(
+    [a.x, a.y, 210],
+    [b.x, b.y, 210],
+    5,
+    5
+  );
+}
+
+// ==================================================
+// 10. GENERATE ASCII STL
+// ==================================================
+
+const stl = `
+solid giant_magellan_telescope
+
+${triangles.join("\n")}
+
+endsolid giant_magellan_telescope
+`.trim();
+
+const markdown = [
+  "```stl",
+  stl,
+  "```"
+].join("\n");
+
+fs.mkdirSync(path.dirname(outputPath), {
+  recursive: true
+});
+
+fs.writeFileSync(outputPath, markdown, "utf8");
+
+console.log("GMT structural model generated.");
+console.log("Triangles:", triangles.length);
+console.log(
+  "File size:",
+  (Buffer.byteLength(markdown) / 1024).toFixed(2),
+  "KB"
+);
+console.log("Output:", outputPath);
