@@ -10,18 +10,20 @@ const outputPath = path.join(
   "../dist/telescope-primary.md"
 );
 
-// ------------------------------------------
-// 1. Geometry configuration
-// ------------------------------------------
+// ==================================================
+// 1. CONFIGURATION
+// ==================================================
+
+const SEGMENTS = 32;
 
 const MIRROR_RADIUS = 42;
 const SUPPORT_RADIUS = 46;
 const ORBIT_RADIUS = 84;
 
-const MIRROR_THICKNESS = 3;
-const SUPPORT_THICKNESS = 7;
+const BASE_RADIUS = 175;
+const RING_RADIUS = 255;
 
-const SEGMENTS = 32;
+const triangles = [];
 
 const mirrors = [
   { x: 0, y: 0, index: 0 }
@@ -37,37 +39,48 @@ for (let i = 0; i < 6; i++) {
   });
 }
 
-// ------------------------------------------
-// 2. STL triangle utilities
-// ------------------------------------------
+// ==================================================
+// 2. STL UTILITIES
+// ==================================================
 
-const triangles = [];
+function fmt(value) {
+  return Number(value.toFixed(3)).toString();
+}
+
+function cross(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+}
+
+function normalize(v) {
+  const length = Math.hypot(...v) || 1;
+  return v.map(value => value / length);
+}
 
 function addTriangle(a, b, c) {
-  const ux = b[0] - a[0];
-  const uy = b[1] - a[1];
-  const uz = b[2] - a[2];
+  const u = [
+    b[0] - a[0],
+    b[1] - a[1],
+    b[2] - a[2]
+  ];
 
-  const vx = c[0] - a[0];
-  const vy = c[1] - a[1];
-  const vz = c[2] - a[2];
+  const v = [
+    c[0] - a[0],
+    c[1] - a[1],
+    c[2] - a[2]
+  ];
 
-  let nx = uy * vz - uz * vy;
-  let ny = uz * vx - ux * vz;
-  let nz = ux * vy - uy * vx;
-
-  const length = Math.hypot(nx, ny, nz) || 1;
-
-  nx /= length;
-  ny /= length;
-  nz /= length;
+  const normal = normalize(cross(u, v));
 
   triangles.push(`
-  facet normal ${nx} ${ny} ${nz}
+  facet normal ${normal.map(fmt).join(" ")}
     outer loop
-      vertex ${a.join(" ")}
-      vertex ${b.join(" ")}
-      vertex ${c.join(" ")}
+      vertex ${a.map(fmt).join(" ")}
+      vertex ${b.map(fmt).join(" ")}
+      vertex ${c.map(fmt).join(" ")}
     endloop
   endfacet`);
 }
@@ -77,14 +90,26 @@ function addQuad(a, b, c, d) {
   addTriangle(a, c, d);
 }
 
-// ------------------------------------------
-// 3. Cylinder geometry
-// ------------------------------------------
+function addBox(vertices) {
+  const [a, b, c, d, e, f, g, h] = vertices;
+
+  addQuad(a, d, c, b);
+  addQuad(e, f, g, h);
+
+  addQuad(a, b, f, e);
+  addQuad(b, c, g, f);
+  addQuad(c, d, h, g);
+  addQuad(d, a, e, h);
+}
+
+// ==================================================
+// 3. CYLINDERS ALONG THE Z AXIS
+// ==================================================
 
 function addCylinder(cx, cy, radius, z0, z1) {
   for (let i = 0; i < SEGMENTS; i++) {
-    const a1 = (i / SEGMENTS) * Math.PI * 2;
-    const a2 = ((i + 1) / SEGMENTS) * Math.PI * 2;
+    const a1 = i / SEGMENTS * Math.PI * 2;
+    const a2 = (i + 1) / SEGMENTS * Math.PI * 2;
 
     const p1 = [
       cx + Math.cos(a1) * radius,
@@ -96,133 +121,300 @@ function addCylinder(cx, cy, radius, z0, z1) {
       cy + Math.sin(a2) * radius
     ];
 
-    const bottom1 = [...p1, z0];
-    const bottom2 = [...p2, z0];
-    const top1 = [...p1, z1];
-    const top2 = [...p2, z1];
+    const b1 = [...p1, z0];
+    const b2 = [...p2, z0];
+    const t1 = [...p1, z1];
+    const t2 = [...p2, z1];
 
-    // Side
-    addQuad(bottom1, bottom2, top2, top1);
+    addQuad(b1, b2, t2, t1);
 
-    // Top cap
-    addTriangle(
-      [cx, cy, z1],
-      top1,
-      top2
-    );
-
-    // Bottom cap
-    addTriangle(
-      [cx, cy, z0],
-      bottom2,
-      bottom1
-    );
+    addTriangle([cx, cy, z1], t1, t2);
+    addTriangle([cx, cy, z0], b2, b1);
   }
 }
 
-// ------------------------------------------
-// 4. Rectangular support beams
-// ------------------------------------------
+// ==================================================
+// 4. BEAM BETWEEN ANY TWO 3D POINTS
+// ==================================================
 
-function addBeamBetween(p1, p2, width, z0, z1) {
-  const dx = p2.x - p1.x;
-  const dy = p2.y - p1.y;
+function addBeam3D(p1, p2, width, height = width) {
+  const direction = normalize([
+    p2[0] - p1[0],
+    p2[1] - p1[1],
+    p2[2] - p1[2]
+  ]);
 
-  const length = Math.hypot(dx, dy);
+  const reference = Math.abs(direction[1]) < 0.9
+    ? [0, 1, 0]
+    : [1, 0, 0];
 
-  const px = -dy / length * width / 2;
-  const py = dx / length * width / 2;
+  const u = normalize(cross(direction, reference));
+  const v = normalize(cross(direction, u));
+
+  const offsetU = u.map(x => x * width / 2);
+  const offsetV = v.map(x => x * height / 2);
+
+  function point(origin, signU, signV) {
+    return [
+      origin[0] + signU * offsetU[0] + signV * offsetV[0],
+      origin[1] + signU * offsetU[1] + signV * offsetV[1],
+      origin[2] + signU * offsetU[2] + signV * offsetV[2]
+    ];
+  }
 
   const vertices = [
-    [p1.x + px, p1.y + py, z0],
-    [p1.x - px, p1.y - py, z0],
-    [p2.x - px, p2.y - py, z0],
-    [p2.x + px, p2.y + py, z0],
+    point(p1, -1, -1),
+    point(p1,  1, -1),
+    point(p2,  1, -1),
+    point(p2, -1, -1),
 
-    [p1.x + px, p1.y + py, z1],
-    [p1.x - px, p1.y - py, z1],
-    [p2.x - px, p2.y - py, z1],
-    [p2.x + px, p2.y + py, z1]
+    point(p1, -1, 1),
+    point(p1,  1, 1),
+    point(p2,  1, 1),
+    point(p2, -1, 1)
   ];
 
-  const [a, b, c, d, e, f, g, h] = vertices;
-
-  // Bottom and top
-  addQuad(a, d, c, b);
-  addQuad(e, f, g, h);
-
-  // Four sides
-  addQuad(a, b, f, e);
-  addQuad(b, c, g, f);
-  addQuad(c, d, h, g);
-  addQuad(d, a, e, h);
+  addBox(vertices);
 }
 
-// ------------------------------------------
-// 5. Primary mirror cells
-// ------------------------------------------
+// ==================================================
+// 5. CURVED C-RINGS
+// ==================================================
+
+function addCRing(y, radius, startAngle, endAngle) {
+  const steps = 48;
+
+  for (let i = 0; i < steps; i++) {
+    const a1 = (
+      startAngle +
+      (endAngle - startAngle) * i / steps
+    ) * Math.PI / 180;
+
+    const a2 = (
+      startAngle +
+      (endAngle - startAngle) * (i + 1) / steps
+    ) * Math.PI / 180;
+
+    const p1 = [
+      radius * Math.cos(a1),
+      y,
+      radius * Math.sin(a1)
+    ];
+
+    const p2 = [
+      radius * Math.cos(a2),
+      y,
+      radius * Math.sin(a2)
+    ];
+
+    addBeam3D(p1, p2, 18, 24);
+  }
+}
+
+// Two large C-shaped elevation supports.
+// The lower opening leaves room for the mount.
+
+addCRing(-105, RING_RADIUS, 35, 325);
+addCRing(105, RING_RADIUS, 35, 325);
+
+// Cross connections between the two C-rings.
+
+for (const angle of [35, 90, 150, 210, 270, 325]) {
+  const rad = angle * Math.PI / 180;
+
+  const pointA = [
+    RING_RADIUS * Math.cos(rad),
+    -105,
+    RING_RADIUS * Math.sin(rad)
+  ];
+
+  const pointB = [
+    RING_RADIUS * Math.cos(rad),
+    105,
+    RING_RADIUS * Math.sin(rad)
+  ];
+
+  addBeam3D(pointA, pointB, 12, 12);
+}
+
+// ==================================================
+// 6. BASE AND AZIMUTH SUPPORT
+// ==================================================
+
+addCylinder(0, 0, BASE_RADIUS, -235, -215);
+addCylinder(0, 0, 115, -215, -190);
+
+// Central support column.
+
+addCylinder(0, 0, 34, -215, -135);
+
+// Four support pillars.
+
+for (const x of [-85, 85]) {
+  for (const y of [-65, 65]) {
+    addCylinder(x, y, 12, -215, -135);
+  }
+}
+
+// Connections between base and C-rings.
+
+for (const y of [-105, 105]) {
+  addBeam3D(
+    [-115, y, -215],
+    [-190, y, -130],
+    24,
+    24
+  );
+
+  addBeam3D(
+    [115, y, -215],
+    [190, y, -130],
+    24,
+    24
+  );
+}
+
+// ==================================================
+// 7. PRIMARY MIRROR ASSEMBLY
+// ==================================================
 
 for (const mirror of mirrors) {
-  // Mechanical support behind the mirror
+  // Mechanical mirror cell.
+
   addCylinder(
     mirror.x,
     mirror.y,
     SUPPORT_RADIUS,
-    -SUPPORT_THICKNESS,
-    0
+    -18,
+    -7
   );
 
-  // Primary optical mirror
+  // Optical mirror.
+
   addCylinder(
     mirror.x,
     mirror.y,
     MIRROR_RADIUS,
-    0,
-    MIRROR_THICKNESS
+    -7,
+    0
   );
 }
 
-// ------------------------------------------
-// 6. Rear support framework
-// ------------------------------------------
+// Rear radial support beams.
 
-// Connect the central support to the six outer supports
 for (let i = 1; i <= 6; i++) {
-  addBeamBetween(
-    mirrors[0],
-    mirrors[i],
+  addBeam3D(
+    [0, 0, -24],
+    [mirrors[i].x, mirrors[i].y, -24],
     8,
-    -15,
-    -9
+    8
   );
-}
 
-// Connect neighboring outer supports
-for (let i = 1; i <= 6; i++) {
   const next = i === 6 ? 1 : i + 1;
 
-  addBeamBetween(
-    mirrors[i],
-    mirrors[next],
+  addBeam3D(
+    [mirrors[i].x, mirrors[i].y, -24],
+    [mirrors[next].x, mirrors[next].y, -24],
     6,
-    -15,
-    -9
+    6
   );
 }
 
-// ------------------------------------------
-// 7. Generate ASCII STL
-// ------------------------------------------
+// ==================================================
+// 8. PRIMARY OPTICAL SUPPORT FRAME
+// ==================================================
+
+const frameRadius = 155;
+
+addCylinder(0, 0, frameRadius, -38, -30);
+
+for (let i = 0; i < 12; i++) {
+  const angle = i * Math.PI / 6;
+
+  const x = Math.cos(angle) * frameRadius;
+  const y = Math.sin(angle) * frameRadius;
+
+  addBeam3D(
+    [x, y, -35],
+    [x * 0.85, y * 0.85, 145],
+    7,
+    7
+  );
+}
+
+// ==================================================
+// 9. UPPER STRUCTURE AND SECONDARY MIRRORS
+// ==================================================
+
+const secondaryScale = 0.35;
+const secondaryCenters = [];
+
+for (const mirror of mirrors) {
+  const center = {
+    x: mirror.x * secondaryScale,
+    y: mirror.y * secondaryScale
+  };
+
+  secondaryCenters.push(center);
+
+  // Secondary support cell.
+
+  addCylinder(
+    center.x,
+    center.y,
+    16,
+    215,
+    222
+  );
+
+  // Secondary optical element.
+
+  addCylinder(
+    center.x,
+    center.y,
+    12,
+    222,
+    225
+  );
+
+  // Upper support connecting optical levels.
+
+  addBeam3D(
+    [mirror.x, mirror.y, 0],
+    [center.x, center.y, 215],
+    5,
+    5
+  );
+}
+
+// Upper framework.
+
+addCylinder(0, 0, 58, 200, 207);
+
+for (let i = 0; i < 6; i++) {
+  const a = secondaryCenters[i + 1];
+  const b = secondaryCenters[(i + 1) % 6 + 1];
+
+  addBeam3D(
+    [a.x, a.y, 210],
+    [b.x, b.y, 210],
+    5,
+    5
+  );
+}
+
+// ==================================================
+// 10. GENERATE ASCII STL
+// ==================================================
 
 const stl = `
-solid gmt_primary_mirror_assembly
+solid giant_magellan_telescope
 
 ${triangles.join("\n")}
 
-endsolid gmt_primary_mirror_assembly
+endsolid giant_magellan_telescope
 `.trim();
 
-// Embed the STL directly in a Markdown block
 const markdown = [
   "```stl",
   stl,
@@ -235,6 +427,11 @@ fs.mkdirSync(path.dirname(outputPath), {
 
 fs.writeFileSync(outputPath, markdown, "utf8");
 
-console.log("GMT primary assembly generated.");
+console.log("GMT structural model generated.");
 console.log("Triangles:", triangles.length);
+console.log(
+  "File size:",
+  (Buffer.byteLength(markdown) / 1024).toFixed(2),
+  "KB"
+);
 console.log("Output:", outputPath);
