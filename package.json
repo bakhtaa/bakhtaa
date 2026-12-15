@@ -3,6 +3,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "generate": "node src/generate.mjs"
+    "generate": "node src/generate.mjs",
+    "build:stars": "node src/generate-stars.mjs",
+    "build:telescope": "node src/generate-telescope.mjs",
+    "build:telescope-stl": "node src/generate-telescope-stl.mjs"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "sharp": "^0.35.6"
   }
 }
