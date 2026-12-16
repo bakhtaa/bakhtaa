@@ -639,6 +639,167 @@ for (const position of [
 }
 
 // --------------------------------------------------
+// 10.1 Chat noir qui se promène autour du télescope
+// --------------------------------------------------
+
+const catMarkup = `
+  <g class="cat-patrol">
+    <g transform="scale(0.72)">
+
+      <!-- Ombre sous le chat -->
+      <ellipse
+        cx="48"
+        cy="43"
+        rx="67"
+        ry="7"
+        fill="#000000"
+        opacity=".35"
+      />
+
+      <!-- Queue animée -->
+      <path
+        class="cat-tail"
+        d="M 12 -8 C -10 -22 -20 -52 -4 -66 C 7 -77 21 -67 14 -57"
+        fill="none"
+        stroke="#080b10"
+        stroke-width="13"
+        stroke-linecap="round"
+      />
+
+      <!-- Corps -->
+      <g class="cat-body">
+        <ellipse
+          cx="44"
+          cy="-5"
+          rx="49"
+          ry="23"
+          fill="#080b10"
+        />
+
+        <!-- Fourrure et contour du dos -->
+        <path
+          d="M 5 -15 Q 28 -37 65 -23 Q 82 -18 91 -7"
+          fill="none"
+          stroke="#303943"
+          stroke-width="2"
+          opacity=".7"
+        />
+
+        <!-- Pattes arrière -->
+        <g class="cat-leg cat-leg-1">
+          <path
+            d="M 15 5 L 10 28 Q 8 36 20 36"
+            fill="none"
+            stroke="#080b10"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <g class="cat-leg cat-leg-2">
+          <path
+            d="M 34 8 L 38 29 Q 40 36 50 36"
+            fill="none"
+            stroke="#080b10"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Pattes avant -->
+        <g class="cat-leg cat-leg-3">
+          <path
+            d="M 72 3 L 69 29 Q 68 36 80 36"
+            fill="none"
+            stroke="#080b10"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <g class="cat-leg cat-leg-4">
+          <path
+            d="M 86 0 L 94 27 Q 97 35 106 33"
+            fill="none"
+            stroke="#080b10"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Tête -->
+        <circle
+          cx="91"
+          cy="-25"
+          r="21"
+          fill="#080b10"
+        />
+
+        <!-- Oreilles -->
+        <path
+          d="M 75 -38 L 76 -61 L 91 -44 Z"
+          fill="#080b10"
+        />
+
+        <path
+          d="M 96 -44 L 111 -61 L 109 -34 Z"
+          fill="#080b10"
+        />
+
+        <!-- Reflets des oreilles -->
+        <path
+          d="M 80 -43 L 79 -54 L 87 -45 Z"
+          fill="#75515b"
+          opacity=".7"
+        />
+
+        <path
+          d="M 101 -44 L 107 -54 L 105 -40 Z"
+          fill="#75515b"
+          opacity=".7"
+        />
+
+        <!-- Yeux -->
+        <ellipse
+          cx="101"
+          cy="-27"
+          rx="3.2"
+          ry="4.5"
+          fill="#d8b66b"
+        />
+
+        <ellipse
+          cx="102"
+          cy="-27"
+          rx="1"
+          ry="3.2"
+          fill="#101010"
+        />
+
+        <!-- Museau -->
+        <circle
+          cx="109"
+          cy="-17"
+          r="3"
+          fill="#a97882"
+        />
+
+        <!-- Moustaches -->
+        <g
+          stroke="#aeb7bf"
+          stroke-width="1"
+          opacity=".75"
+        >
+          <path d="M 108 -15 L 124 -20"/>
+          <path d="M 109 -12 L 126 -12"/>
+          <path d="M 108 -9 L 122 -4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+`;
+
+// --------------------------------------------------
 // 11. Animation CSS
 // --------------------------------------------------
 
@@ -736,6 +897,104 @@ const animationStyles = `
       transform: scale(1);
     }
   }
+
+/* --------------------------------------------------
+   Chat noir : promenade devant le télescope
+-------------------------------------------------- */
+
+.cat-patrol {
+  opacity: 0;
+  transform-box: view-box;
+  animation:
+    catAppear .8s ease-out 18s forwards,
+    catPatrol 16s linear 18.8s infinite;
+}
+
+@keyframes catAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Le chat avance puis revient en sens inverse. */
+@keyframes catPatrol {
+  0% {
+    transform: translateX(0px) scaleX(1);
+  }
+
+  48% {
+    transform: translateX(760px) scaleX(1);
+  }
+
+  50% {
+    transform: translateX(760px) scaleX(-1);
+  }
+
+  98% {
+    transform: translateX(0px) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(0px) scaleX(1);
+  }
+}
+
+/* Petit mouvement vertical du corps. */
+.cat-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBounce .38s ease-in-out infinite alternate;
+}
+
+@keyframes catBounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+/* Mouvement alternatif des quatre pattes. */
+.cat-leg {
+  transform-box: view-box;
+  transform-origin: 50% 0%;
+  animation: catWalk .38s ease-in-out infinite alternate;
+}
+
+.cat-leg-2,
+.cat-leg-4 {
+  animation-delay: -.38s;
+}
+
+@keyframes catWalk {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+
+/* Queue qui remue doucement. */
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 90%;
+  animation: catTail 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes catTail {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
 `
 ;
 
@@ -866,7 +1125,10 @@ const svg = `
 
   <!-- 6. Fixations principales -->
   ${animatedPart(mainBolts, 14.6)}
-
+<!-- 7. Chat noir qui explore le télescope -->
+<g transform="translate(480 1130)">
+  ${catMarkup}
+</g>
   <!-- 7. Titre final -->
   <g class="final-title">
     <text
