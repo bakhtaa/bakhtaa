@@ -192,125 +192,133 @@ for (let i = 1; i <= 6; i++) {
   );
 }
 
-// --------------------------------------------------
-// 5. Construction individuelle des miroirs
-// --------------------------------------------------
 
-function createMirror(index, position, image) {
-  const { x, y } = position;
+ // --------------------------------------------------
+ // 5. Construction des composants individuels des miroirs
+ // --------------------------------------------------
 
+// A. Cellule métallique vide.
+function createMirrorHousing() {
   return `
-    <g transform="translate(${x} ${y})">
+    <!-- Corps extérieur -->
+    <ellipse
+      cx="0"
+      cy="9"
+      rx="119"
+      ry="96"
+      fill="#111b25"
+      stroke="#394a59"
+      stroke-width="12"
+    />
 
-      <defs>
-        <clipPath id="mirrorClip${index}">
-          <ellipse
-            cx="0"
-            cy="0"
-            rx="106"
-            ry="84"
-          />
-        </clipPath>
+    <!-- Bague métallique extérieure -->
+    <ellipse
+      cx="0"
+      cy="0"
+      rx="113"
+      ry="90"
+      fill="none"
+      stroke="url(#metal)"
+      stroke-width="13"
+    />
 
-        <radialGradient id="glass${index}">
-          <stop
-            offset="0%"
-            stop-color="#ffffff"
-            stop-opacity=".08"
-          />
-
-          <stop
-            offset="80%"
-            stop-color="#8db4c9"
-            stop-opacity=".05"
-          />
-
-          <stop
-            offset="100%"
-            stop-color="#172d3b"
-            stop-opacity=".45"
-          />
-        </radialGradient>
-      </defs>
-
-      <!-- Corps extérieur -->
-      <ellipse
-        cx="0"
-        cy="9"
-        rx="119"
-        ry="96"
-        fill="#111b25"
-        stroke="#394a59"
-        stroke-width="12"
-      />
-
-      <!-- Bague métallique -->
-      <ellipse
-        cx="0"
-        cy="0"
-        rx="113"
-        ry="90"
-        fill="none"
-        stroke="url(#metal)"
-        stroke-width="13"
-      />
-
-      <ellipse
-        cx="0"
-        cy="0"
-        rx="108"
-        ry="86"
-        fill="none"
-        stroke="#d2dce3"
-        stroke-opacity=".55"
-        stroke-width="2"
-      />
-
-      <!-- Photographie astronomique -->
-      <image
-        href="${image}"
-        x="-106"
-        y="-84"
-        width="212"
-        height="168"
-        preserveAspectRatio="xMidYMid slice"
-        clip-path="url(#mirrorClip${index})"
-      />
-
-      <!-- Reflet optique -->
-      <ellipse
-        cx="0"
-        cy="0"
-        rx="106"
-        ry="84"
-        fill="url(#glass${index})"
-        pointer-events="none"
-      />
-
-      <!-- Anneau intérieur -->
-      <ellipse
-        cx="0"
-        cy="0"
-        rx="106"
-        ry="84"
-        fill="none"
-        stroke="#c9d6df"
-        stroke-opacity=".8"
-        stroke-width="2"
-      />
-
-      <!-- Fixations individuelles -->
-      ${Array.from({ length: 8 }, (_, i) => {
-        const angle = (i * Math.PI) / 4;
-        const bx = Math.cos(angle) * 114;
-        const by = Math.sin(angle) * 91;
-
-        return bolt(bx, by, 4);
-      }).join("")}
-
-    </g>
+    <!-- Bordure métallique -->
+    <ellipse
+      cx="0"
+      cy="0"
+      rx="108"
+      ry="86"
+      fill="none"
+      stroke="#d2dce3"
+      stroke-opacity=".55"
+      stroke-width="2"
+    />
   `;
 }
+
+// B. Surface optique contenant la photographie.
+function createMirrorPhoto(index, image) {
+  return `
+    <defs>
+      <clipPath id="mirrorClip${index}">
+        <ellipse
+          cx="0"
+          cy="0"
+          rx="106"
+          ry="84"
+        />
+      </clipPath>
+
+      <radialGradient id="glass${index}">
+        <stop
+          offset="0%"
+          stop-color="#ffffff"
+          stop-opacity=".08"
+        />
+
+        <stop
+          offset="80%"
+          stop-color="#8db4c9"
+          stop-opacity=".05"
+        />
+
+        <stop
+          offset="100%"
+          stop-color="#172d3b"
+          stop-opacity=".45"
+        />
+      </radialGradient>
+    </defs>
+
+    <!-- Photographie astronomique -->
+    <image
+      href="${image}"
+      x="-106"
+      y="-84"
+      width="212"
+      height="168"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path="url(#mirrorClip${index})"
+    />
+
+    <!-- Reflet optique -->
+    <ellipse
+      cx="0"
+      cy="0"
+      rx="106"
+      ry="84"
+      fill="url(#glass${index})"
+      pointer-events="none"
+    />
+  `;
+}
+
+// C. Finition métallique et fixations.
+function createMirrorDetails() {
+  return `
+    <!-- Anneau intérieur -->
+    <ellipse
+      cx="0"
+      cy="0"
+      rx="106"
+      ry="84"
+      fill="none"
+      stroke="#c9d6df"
+      stroke-opacity=".8"
+      stroke-width="2"
+    />
+
+    <!-- Fixations -->
+    ${Array.from({ length: 8 }, (_, i) => {
+      const angle = (i * Math.PI) / 4;
+      const bx = Math.cos(angle) * 114;
+      const by = Math.sin(angle) * 91;
+
+      return bolt(bx, by, 4);
+    }).join("")}
+  `;
+}
+
 
 // --------------------------------------------------
 // 6. Armature arrière : apparition composant par composant
@@ -432,29 +440,49 @@ const mirrorFrame = `
   />
 `;
 
-// --------------------------------------------------
-// 9. Installation des sept miroirs
-// --------------------------------------------------
+
+ // --------------------------------------------------
+ // 9. Installation progressive des sept miroirs
+ // --------------------------------------------------
 
 let mirrorMarkup = "";
 
 mirrorPositions.forEach((position, index) => {
-  const mirror = createMirror(
-    index + 1,
-    position,
-    galaxies[index]
-  );
+  const mirrorIndex = index + 1;
+  const image = galaxies[index];
 
-  // Le miroir central arrive en premier.
-  // Les six autres apparaissent ensuite individuellement.
-  const delay = 7 + index * 1.05;
+  // Chaque miroir possède trois moments d'installation.
+  const housingDelay = 7 + index * 1.05;
+  const photoDelay = housingDelay + 0.55;
+  const detailsDelay = housingDelay + 0.95;
 
-  mirrorMarkup += animatedPart(
-    mirror,
-    delay,
-    `mirror mirror-${index + 1}`
-  );
+  mirrorMarkup += `
+    <g transform="translate(${position.x} ${position.y})">
+
+      <!-- A. La cellule métallique arrive en premier -->
+      ${animatedPart(
+        createMirrorHousing(),
+        housingDelay
+      )}
+
+      <!-- B. La photographie apparaît ensuite -->
+      <g
+        class="photo-reveal"
+        style="--delay: ${photoDelay}s"
+      >
+        ${createMirrorPhoto(mirrorIndex, image)}
+      </g>
+
+      <!-- C. Les fixations terminent l'assemblage -->
+      ${animatedPart(
+        createMirrorDetails(),
+        detailsDelay
+      )}
+
+    </g>
+  `;
 });
+
 
 // --------------------------------------------------
 // 10. Fixations principales
@@ -546,7 +574,34 @@ const animationStyles = `
       transform: none;
     }
   }
-`;
+  /* Apparition progressive de la surface optique */
+  .photo-reveal {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: revealPhoto 0.9s
+      cubic-bezier(.16, 1, .3, 1)
+      var(--delay) both;
+  }
+
+  @keyframes revealPhoto {
+    0% {
+      opacity: 0;
+      transform: scale(.72);
+    }
+
+    70% {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+`
+;
 
 // --------------------------------------------------
 // 12. Assemblage final du SVG
