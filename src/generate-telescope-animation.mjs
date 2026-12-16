@@ -25,43 +25,21 @@ const HEIGHT = 1450;
 const TOTAL_DURATION = 18;
 
 // --------------------------------------------------
-// 1. Chargement des photographies astronomiques
+// 1. Configuration de la photographie astronomique
 // --------------------------------------------------
 
-const galaxyFiles = [
-  "cluster7sisters.jpg",
-  "blue.jpg",
-  "blueSpiral.png",
-  "galaxyy.png",
-  "hubble-arp300-1-flat-cont-final.jpg",
-  "milkyWy.png",
-  "nebula.jpg",
-];
+const galaxyFile = path.join(galaxyDirectory, "galaxy.jpg");
 
-const galaxies = await Promise.all(
-  galaxyFiles.map(async (filename) => {
-    const filePath = path.join(galaxyDirectory, filename);
+if (!fs.existsSync(galaxyFile)) {
+  throw new Error(`Photographie introuvable : ${galaxyFile}`);
+}
 
-    if (!fs.existsSync(filePath)) {
-      throw new Error(`Photographie introuvable : ${filePath}`);
-    }
+// Dimensions des régions extraites de la photographie.
+const CROP_WIDTH = 500;
+const CROP_HEIGHT = 396;
 
-    const buffer = await sharp(filePath)
-      .rotate()
-      .resize(850, 850, {
-        fit: "cover",
-        position: "centre",
-        withoutEnlargement: true,
-      })
-      .jpeg({
-        quality: 88,
-        mozjpeg: true,
-      })
-      .toBuffer();
-
-    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
-  })
-);
+// Distance entre le centre de l'image et les régions périphériques.
+const CROP_ORBIT_RADIUS = 500;
 
 // --------------------------------------------------
 // 2. Fonctions de construction SVG
@@ -158,6 +136,76 @@ for (let i = 0; i < 6; i++) {
 if (mirrorPositions.length !== 7) {
   throw new Error("Le télescope doit comporter sept miroirs.");
 }
+// --------------------------------------------------
+// 3.1 Découpage de galaxy.jpg en sept régions
+// --------------------------------------------------
+
+const galaxyMetadata = await sharp(galaxyFile)
+  .rotate()
+  .metadata();
+
+const imageCenterX = Math.floor(galaxyMetadata.width / 2);
+const imageCenterY = Math.floor(galaxyMetadata.height / 2);
+
+// Vérification des dimensions disponibles.
+if (
+  galaxyMetadata.width < CROP_WIDTH ||
+  galaxyMetadata.height < CROP_HEIGHT
+) {
+  throw new Error("L'image galaxy.jpg est trop petite.");
+}
+
+// Chaque miroir reçoit une région différente de la même image.
+const galaxies = await Promise.all(
+  mirrorPositions.map(async (position, index) => {
+    const cropCenterX = Math.round(
+      imageCenterX +
+      (position.x / orbitRadius) * CROP_ORBIT_RADIUS
+    );
+
+    const cropCenterY = Math.round(
+      imageCenterY +
+      (position.y / orbitRadius) * CROP_ORBIT_RADIUS
+    );
+
+    const left = cropCenterX - Math.floor(CROP_WIDTH / 2);
+    const top = cropCenterY - Math.floor(CROP_HEIGHT / 2);
+
+    // Vérifier que le découpage reste dans les limites de l'image.
+    if (
+      left < 0 ||
+      top < 0 ||
+      left + CROP_WIDTH > galaxyMetadata.width ||
+      top + CROP_HEIGHT > galaxyMetadata.height
+    ) {
+      throw new Error(
+        `Découpage hors limites pour le miroir ${index + 1}`
+      );
+    }
+
+    const buffer = await sharp(galaxyFile)
+      .rotate()
+      .extract({
+        left,
+        top,
+        width: CROP_WIDTH,
+        height: CROP_HEIGHT,
+      })
+      .jpeg({
+        quality: 90,
+        mozjpeg: true,
+      })
+      .toBuffer();
+
+    console.log(
+      `Région ${index + 1}/7 extraite : x=${left}, y=${top}`
+    );
+
+    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+  })
+);
+
+console.log("Les sept régions de galaxy.jpg sont prêtes.");
 
 // --------------------------------------------------
 // 4. Armature des sept miroirs
