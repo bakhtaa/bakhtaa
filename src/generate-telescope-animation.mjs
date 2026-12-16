@@ -493,31 +493,56 @@ rearParts += animatedPart(
 // 7. Construction du socle inférieur
 // --------------------------------------------------
 
+
+
+
 const baseMarkup = `
+  <!-- Plateau extérieur : même forme et mêmes dimensions -->
   <ellipse
     cx="900"
     cy="1080"
     rx="440"
     ry="95"
-    fill="#101923"
+    fill="url(#silverSurface)"
     stroke="url(#metal)"
     stroke-width="18"
   />
 
+  <!-- Surface intérieure : même cercle original -->
   <ellipse
     cx="900"
     cy="1065"
     rx="385"
     ry="70"
-    fill="#263541"
-    stroke="#8194a2"
-    stroke-width="7"
+    fill="url(#silverSurface)"
+  />
+
+  <!-- Reflet argenté contenu dans le plateau -->
+  <ellipse
+    cx="900"
+    cy="1065"
+    rx="385"
+    ry="70"
+    fill="url(#silverReflection)"
+    opacity=".65"
+  />
+
+  <!-- Glitter limité à la surface intérieure -->
+  <ellipse
+    cx="900"
+    cy="1065"
+    rx="385"
+    ry="70"
+    fill="url(#glitterPattern)"
+    opacity=".75"
   />
 
   ${beam(650, 930, 720, 1060, 32)}
   ${beam(1150, 930, 1080, 1060, 32)}
-  ${beam(900, 950, 900, 1060, 38)}
+  
 `;
+
+
 
 // --------------------------------------------------
 // 8. Anneau principal
@@ -1193,11 +1218,7 @@ const svg = `
 
   <!-- 6. Fixations principales -->
   ${animatedPart(mainBolts, 14.6)}
-<!-- 7. Chat noir qui explore le télescope -->
-<g transform="translate(480 1130)">
-  ${catMarkup}
-</g>
-
+<!-- Chat noir désactivé temporairement -->
   <!-- 7. Titre final -->
   <g class="final-title">
     <text
