@@ -1184,17 +1184,7 @@ const svg = `
     ${animationStyles}
   </style>
 
-  <!-- Ombre sous le télescope -->
-  <ellipse
-    cx="900"
-    cy="1060"
-    rx="500"
-    ry="100"
-    fill="#000000"
-    opacity=".30"
-    filter="url(#shadow)"
-  />
-
+  
   <!-- 1. Armature arrière -->
   ${rearParts}
 
