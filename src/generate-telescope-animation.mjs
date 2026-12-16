@@ -693,7 +693,7 @@ for (const position of [
 // --------------------------------------------------
 // 10.1 Chat noir qui se promène autour du télescope
 // --------------------------------------------------
-
+/*
 const catMarkup = `
   <g class="cat-patrol">
     <g transform="scale(0.72)">
@@ -850,6 +850,7 @@ const catMarkup = `
     </g>
   </g>
 `;
+*/
 
 // --------------------------------------------------
 // 11. Animation CSS
