@@ -1,16 +1,15 @@
 
-<svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1800"
-     height="1450"
-     viewBox="180 180 1440 1160">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1800"
+  height="1450"
+  viewBox="180 180 1440 1160"
+>
 
   <defs>
-    <linearGradient id="background" x2="0" y2="1">
-      <stop offset="0%" stop-color="#071522"/>
-      <stop offset="100%" stop-color="#102b40"/>
-    </linearGradient>
 
+    <!-- Matériau métallique -->
     <linearGradient id="metal" x2="1" y2="1">
       <stop offset="0%" stop-color="#f0f4f6"/>
       <stop offset="20%" stop-color="#899ba9"/>
@@ -19,45 +18,45 @@
       <stop offset="100%" stop-color="#d7e0e6"/>
     </linearGradient>
 
+    <!-- Matériau des boulons -->
     <linearGradient id="boltMetal" x2="1" y2="1">
       <stop offset="0%" stop-color="#e8eef2"/>
       <stop offset="50%" stop-color="#778a98"/>
       <stop offset="100%" stop-color="#273844"/>
     </linearGradient>
 
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+    <!-- Ombre douce -->
+    <filter
+      id="shadow"
+      x="-30%"
+      y="-30%"
+      width="160%"
+      height="160%"
+    >
       <feGaussianBlur stdDeviation="20"/>
     </filter>
 
-    <radialGradient id="halo">
-      <stop offset="0%" stop-color="#426783" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#071522" stop-opacity="0"/>
-    </radialGradient>
   </defs>
 
-  <!-- Fond spatial -->
-  <rect width="100%" height="100%" fill="url(#background)"/>
-
+  <!-- Ombre sous le télescope -->
   <ellipse
-    cx="900" cy="570"
-    rx="720" ry="570"
-    fill="url(#halo)"
-  />
-
-  <ellipse
-    cx="900" cy="1060"
-    rx="500" ry="100"
+    cx="900"
+    cy="1060"
+    rx="500"
+    ry="100"
     fill="#000000"
-    opacity=".55"
+    opacity=".30"
     filter="url(#shadow)"
   />
 
-  <!-- Structure arrière -->
+  <!-- Structure mécanique arrière -->
   <g opacity=".98">
     
   <path
-    d="M 390 330 L 300 810 L 510 1000
-       M 1410 330 L 1500 810 L 1290 1000"
+    d="
+      M 390 330 L 300 810 L 510 1000
+      M 1410 330 L 1500 810 L 1290 1000
+    "
     fill="none"
     stroke="#17232e"
     stroke-width="35"
@@ -72,6 +71,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 650 940"
@@ -80,6 +81,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 650 940"
@@ -88,7 +91,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -98,6 +103,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1410 330 L 1150 940"
@@ -106,6 +113,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1410 330 L 1150 940"
@@ -114,7 +123,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -124,6 +135,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 1410 330"
@@ -132,6 +145,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 1410 330"
@@ -140,7 +155,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -150,6 +167,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 1150 940"
@@ -158,6 +177,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 390 330 L 1150 940"
@@ -166,7 +187,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -176,6 +199,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1410 330 L 650 940"
@@ -184,6 +209,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1410 330 L 650 940"
@@ -192,7 +219,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -202,6 +231,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 520 530 L 1280 530"
@@ -210,6 +241,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 520 530 L 1280 530"
@@ -218,7 +251,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -228,6 +263,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 480 730 L 1320 730"
@@ -236,6 +273,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 480 730 L 1320 730"
@@ -244,18 +283,24 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
   <ellipse
-    cx="900" cy="1080"
-    rx="440" ry="95"
+    cx="900"
+    cy="1080"
+    rx="440"
+    ry="95"
     fill="#101923"
     stroke="url(#metal)"
     stroke-width="18"
   />
 
   <ellipse
-    cx="900" cy="1065"
-    rx="385" ry="70"
+    cx="900"
+    cy="1065"
+    rx="385"
+    ry="70"
     fill="#263541"
     stroke="#8194a2"
     stroke-width="7"
@@ -270,6 +315,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 650 930 L 720 1060"
@@ -278,6 +325,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 650 930 L 720 1060"
@@ -286,7 +335,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -296,6 +347,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1150 930 L 1080 1060"
@@ -304,6 +357,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 1150 930 L 1080 1060"
@@ -312,7 +367,9 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
     <g>
       
     <path
@@ -322,6 +379,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 900 950 L 900 1060"
@@ -330,6 +389,8 @@
       stroke-linecap="round"
       fill="none"
     />
+  
+
       
     <path
       d="M 900 950 L 900 1060"
@@ -338,52 +399,464 @@
       stroke-linecap="round"
       fill="none"
     />
+  
     </g>
+  
   </g>
 
-  <!-- Structure circulaire -->
+  <!-- Structure circulaire et renforts -->
   <g transform="translate(900 485)">
     
   <ellipse
-    cx="0" cy="0"
-    rx="310" ry="270"
+    cx="0"
+    cy="0"
+    rx="310"
+    ry="270"
     fill="#121c26"
     stroke="url(#metal)"
     stroke-width="26"
   />
 
   <ellipse
-    cx="0" cy="0"
-    rx="287" ry="247"
+    cx="0"
+    cy="0"
+    rx="287"
+    ry="247"
     fill="none"
     stroke="#d1dce3"
     stroke-opacity=".55"
     stroke-width="5"
   />
 
+    
+    <g>
+      
+    <path
+      d="M 3 5 L 173 5"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 170 0"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 170 0"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 3 5 L 88.00000000000001 152.22431864335456"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 85.00000000000001 147.22431864335456"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 85.00000000000001 147.22431864335456"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 3 5 L -81.99999999999996 152.2243186433546"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -84.99999999999996 147.2243186433546"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -84.99999999999996 147.2243186433546"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 3 5 L -167 5.00000000000002"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -170 2.0818995585505004e-14"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -170 2.0818995585505004e-14"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 3 5 L -82.00000000000007 -142.22431864335454"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -85.00000000000007 -147.22431864335454"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L -85.00000000000007 -147.22431864335454"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 3 5 L 88.00000000000001 -142.22431864335456"
+      stroke="#111c27"
+      stroke-width="18"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 85.00000000000001 -147.22431864335456"
+      stroke="url(#metal)"
+      stroke-width="15"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 0 0 L 85.00000000000001 -147.22431864335456"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 173 5 L 88.00000000000001 152.22431864335456"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 170 0 L 85.00000000000001 147.22431864335456"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 170 0 L 85.00000000000001 147.22431864335456"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 88.00000000000001 152.22431864335456 L -81.99999999999996 152.2243186433546"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 85.00000000000001 147.22431864335456 L -84.99999999999996 147.2243186433546"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 85.00000000000001 147.22431864335456 L -84.99999999999996 147.2243186433546"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M -81.99999999999996 152.2243186433546 L -167 5.00000000000002"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -84.99999999999996 147.2243186433546 L -170 2.0818995585505004e-14"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -84.99999999999996 147.2243186433546 L -170 2.0818995585505004e-14"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M -167 5.00000000000002 L -82.00000000000007 -142.22431864335454"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -170 2.0818995585505004e-14 L -85.00000000000007 -147.22431864335454"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -170 2.0818995585505004e-14 L -85.00000000000007 -147.22431864335454"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M -82.00000000000007 -142.22431864335454 L 88.00000000000001 -142.22431864335456"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -85.00000000000007 -147.22431864335454 L 85.00000000000001 -147.22431864335456"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M -85.00000000000007 -147.22431864335454 L 85.00000000000001 -147.22431864335456"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
+    <g>
+      
+    <path
+      d="M 88.00000000000001 -142.22431864335456 L 173 5"
+      stroke="#111c27"
+      stroke-width="14"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 85.00000000000001 -147.22431864335456 L 170 0"
+      stroke="url(#metal)"
+      stroke-width="11"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+
+      
+    <path
+      d="M 85.00000000000001 -147.22431864335456 L 170 0"
+      stroke="#d4e0e8"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  
+    </g>
+  
   </g>
 
-  <!-- Sept photographies dans les miroirs -->
+  <!-- Sept miroirs et leurs photographies -->
   <g transform="translate(900 485)">
     
     <g transform="translate(0 0)">
 
       <defs>
         <clipPath id="mirrorClip1">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -391,16 +864,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -420,16 +897,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass1)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -438,62 +919,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -501,20 +1086,41 @@
 
       <defs>
         <clipPath id="mirrorClip2">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass2">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -522,16 +1128,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -551,16 +1161,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass2)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -569,62 +1183,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -632,20 +1350,41 @@
 
       <defs>
         <clipPath id="mirrorClip3">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass3">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -653,16 +1392,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -682,16 +1425,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass3)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -700,62 +1447,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -763,20 +1614,41 @@
 
       <defs>
         <clipPath id="mirrorClip4">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass4">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -784,16 +1656,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -813,16 +1689,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass4)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -831,62 +1711,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -894,20 +1878,41 @@
 
       <defs>
         <clipPath id="mirrorClip5">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass5">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -915,16 +1920,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -944,16 +1953,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass5)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -962,62 +1975,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -1025,20 +2142,41 @@
 
       <defs>
         <clipPath id="mirrorClip6">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass6">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -1046,16 +2184,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -1075,16 +2217,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass6)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -1093,62 +2239,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -1156,20 +2406,41 @@
 
       <defs>
         <clipPath id="mirrorClip7">
-          <ellipse cx="0" cy="0" rx="106" ry="84"/>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="106"
+            ry="84"
+          />
         </clipPath>
 
         <radialGradient id="glass7">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-          <stop offset="80%" stop-color="#8db4c9" stop-opacity=".05"/>
-          <stop offset="100%" stop-color="#172d3b" stop-opacity=".45"/>
+          <stop
+            offset="0%"
+            stop-color="#ffffff"
+            stop-opacity=".08"
+          />
+
+          <stop
+            offset="80%"
+            stop-color="#8db4c9"
+            stop-opacity=".05"
+          />
+
+          <stop
+            offset="100%"
+            stop-color="#172d3b"
+            stop-opacity=".45"
+          />
         </radialGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
       <ellipse
-        cx="0" cy="9"
-        rx="119" ry="96"
+        cx="0"
+        cy="9"
+        rx="119"
+        ry="96"
         fill="#111b25"
         stroke="#394a59"
         stroke-width="12"
@@ -1177,16 +2448,20 @@
 
       <!-- Bague métallique -->
       <ellipse
-        cx="0" cy="0"
-        rx="113" ry="90"
+        cx="0"
+        cy="0"
+        rx="113"
+        ry="90"
         fill="none"
         stroke="url(#metal)"
         stroke-width="13"
       />
 
       <ellipse
-        cx="0" cy="0"
-        rx="108" ry="86"
+        cx="0"
+        cy="0"
+        rx="108"
+        ry="86"
         fill="none"
         stroke="#d2dce3"
         stroke-opacity=".55"
@@ -1206,16 +2481,20 @@
 
       <!-- Reflet optique, sans retoucher la photographie -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="url(#glass7)"
         pointer-events="none"
       />
 
       <!-- Anneau intérieur -->
       <ellipse
-        cx="0" cy="0"
-        rx="106" ry="84"
+        cx="0"
+        cy="0"
+        rx="106"
+        ry="84"
         fill="none"
         stroke="#c9d6df"
         stroke-opacity=".8"
@@ -1224,62 +2503,166 @@
 
       <!-- Fixations -->
       
-    <circle cx="114" cy="0" r="6" fill="#111820"/>
-    <circle cx="114" cy="0" r="4" fill="url(#boltMetal)"/>
+    <circle
+      cx="114"
+      cy="0"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="114"
+      cy="0"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 112 0 H 116"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="80.61017305526643" cy="64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.61017305526643"
+      cy="64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.61017305526643 64.34671708797582 H 82.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="6.980486755139913e-15" cy="91" r="6" fill="#111820"/>
-    <circle cx="6.980486755139913e-15" cy="91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="6.980486755139913e-15"
+      cy="91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -1.9999999999999931 91 H 2.000000000000007"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526642" cy="64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526642"
+      cy="64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526642 64.34671708797583 H -78.61017305526642"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-114" cy="1.1144285872240914e-14" r="6" fill="#111820"/>
-    <circle cx="-114" cy="1.1144285872240914e-14" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-114"
+      cy="1.1144285872240914e-14"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -116 1.1144285872240914e-14 H -112"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="6" fill="#111820"/>
-    <circle cx="-80.61017305526643" cy="-64.34671708797582" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-80.61017305526643"
+      cy="-64.34671708797582"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -82.61017305526643 -64.34671708797582 H -78.61017305526643"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="-2.094146026541974e-14" cy="-91" r="6" fill="#111820"/>
-    <circle cx="-2.094146026541974e-14" cy="-91" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="-2.094146026541974e-14"
+      cy="-91"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M -2.000000000000021 -91 H 1.9999999999999791"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="6" fill="#111820"/>
-    <circle cx="80.6101730552664" cy="-64.34671708797583" r="4" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="6"
+      fill="#111820"
+    />
+
+    <circle
+      cx="80.6101730552664"
+      cy="-64.34671708797583"
+      r="4"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 78.6101730552664 -64.34671708797583 H 82.6101730552664"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
     </g>
   
@@ -1287,73 +2670,170 @@
 
   <!-- Fixations principales -->
   
-    <circle cx="390" cy="330" r="9" fill="#111820"/>
-    <circle cx="390" cy="330" r="7" fill="url(#boltMetal)"/>
+    <circle
+      cx="390"
+      cy="330"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="390"
+      cy="330"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 386.5 330 H 393.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="1410" cy="330" r="9" fill="#111820"/>
-    <circle cx="1410" cy="330" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="1410"
+      cy="330"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="1410"
+      cy="330"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 1406.5 330 H 1413.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="480" cy="730" r="9" fill="#111820"/>
-    <circle cx="480" cy="730" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="480"
+      cy="730"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="480"
+      cy="730"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 476.5 730 H 483.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="1320" cy="730" r="9" fill="#111820"/>
-    <circle cx="1320" cy="730" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="1320"
+      cy="730"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="1320"
+      cy="730"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 1316.5 730 H 1323.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="650" cy="940" r="9" fill="#111820"/>
-    <circle cx="650" cy="940" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="650"
+      cy="940"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="650"
+      cy="940"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 646.5 940 H 653.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="1150" cy="940" r="9" fill="#111820"/>
-    <circle cx="1150" cy="940" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="1150"
+      cy="940"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="1150"
+      cy="940"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 1146.5 940 H 1153.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
-    <circle cx="900" cy="1060" r="9" fill="#111820"/>
-    <circle cx="900" cy="1060" r="7" fill="url(#boltMetal)"/>
+  
+    <circle
+      cx="900"
+      cy="1060"
+      r="9"
+      fill="#111820"
+    />
+
+    <circle
+      cx="900"
+      cy="1060"
+      r="7"
+      fill="url(#boltMetal)"
+    />
+
     <path
       d="M 896.5 1060 H 903.5"
       stroke="#394b59"
       stroke-width="1.5"
     />
+  
 
   <!-- Titre -->
   <text
-    x="900" y="125"
+    x="900"
+    y="125"
     text-anchor="middle"
     fill="#e7edf2"
     font-family="Arial, sans-serif"
     font-size="36"
     letter-spacing="7"
-  >GIANT MAGELLAN TELESCOPE</text>
+  >
+    GIANT MAGELLAN TELESCOPE
+  </text>
 
   <text
-    x="900" y="166"
+    x="900"
+    y="166"
     text-anchor="middle"
     fill="#8fa8b9"
     font-family="Arial, sans-serif"
     font-size="17"
     letter-spacing="4"
-  >SEVEN MIRRORS · SEVEN GALAXIES</text>
+  >
+    SEVEN MIRRORS · SEVEN GALAXIES
+  </text>
 
 </svg>

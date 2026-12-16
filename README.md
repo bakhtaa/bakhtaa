@@ -4173,3 +4173,12 @@ facet normal 0 0 1 outer loop vertex 1.25 -27.23 207.5 vertex -26.71 -16.87 207.
 
 endsolid giant_magellan_telescope
 ```
+
+
+<p align="center">
+  <img
+    src="./dist/telescope-galaxies-animated.svg"
+    width="850"
+    alt="Giant Magellan Telescope assembly animation"
+  />
+</p>
