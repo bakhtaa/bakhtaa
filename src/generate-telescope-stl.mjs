@@ -14,7 +14,7 @@ const outputPath = path.join(
 // 1. CONFIGURATION
 // ==================================================
 
-const SEGMENTS = 32;
+const SEGMENTS = 12;
 
 const MIRROR_RADIUS = 42;
 const SUPPORT_RADIUS = 46;
@@ -44,7 +44,7 @@ for (let i = 0; i < 6; i++) {
 // ==================================================
 
 function fmt(value) {
-  return Number(value.toFixed(3)).toString();
+  return Number(value.toFixed(2)).toString();
 }
 
 function cross(a, b) {
@@ -75,14 +75,14 @@ function addTriangle(a, b, c) {
 
   const normal = normalize(cross(u, v));
 
-  triangles.push(`
-  facet normal ${normal.map(fmt).join(" ")}
-    outer loop
-      vertex ${a.map(fmt).join(" ")}
-      vertex ${b.map(fmt).join(" ")}
-      vertex ${c.map(fmt).join(" ")}
-    endloop
-  endfacet`);
+  triangles.push(
+  `facet normal ${normal.map(fmt).join(" ")} ` +
+  `outer loop ` +
+  `vertex ${a.map(fmt).join(" ")} ` +
+  `vertex ${b.map(fmt).join(" ")} ` +
+  `vertex ${c.map(fmt).join(" ")} ` +
+  `endloop endfacet`
+);
 }
 
 function addQuad(a, b, c, d) {
@@ -182,7 +182,7 @@ function addBeam3D(p1, p2, width, height = width) {
 // ==================================================
 
 function addCRing(y, radius, startAngle, endAngle) {
-  const steps = 48;
+  const steps = 24;
 
   for (let i = 0; i < steps; i++) {
     const a1 = (
