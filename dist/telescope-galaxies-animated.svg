@@ -297,17 +297,77 @@
       style="--delay: 0.3s"
     >
       
-    <path
-      d="
-        M 390 330 L 300 810 L 510 1000
-        M 1410 330 L 1500 810 L 1290 1000
-      "
-      fill="none"
-      stroke="#17232e"
-      stroke-width="35"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
+    
+    <g>
+      <!-- Ombre pour donner du relief -->
+      <path
+        d="M 390 330 L 300 810 L 510 1000"
+        fill="none"
+        stroke="#101820"
+        stroke-width="42"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        transform="translate(3 5)"
+      />
+
+      <!-- Corps métallique -->
+      <path
+        d="M 390 330 L 300 810 L 510 1000"
+        fill="none"
+        stroke="url(#metal)"
+        stroke-width="35"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Reflet lumineux -->
+      <path
+        d="M 390 330 L 300 810 L 510 1000"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity=".65"
+      />
+    </g>
+  
+
+    
+    <g>
+      <!-- Ombre pour donner du relief -->
+      <path
+        d="M 1410 330 L 1500 810 L 1290 1000"
+        fill="none"
+        stroke="#101820"
+        stroke-width="42"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        transform="translate(3 5)"
+      />
+
+      <!-- Corps métallique -->
+      <path
+        d="M 1410 330 L 1500 810 L 1290 1000"
+        fill="none"
+        stroke="url(#metal)"
+        stroke-width="35"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Reflet lumineux -->
+      <path
+        d="M 1410 330 L 1500 810 L 1290 1000"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity=".65"
+      />
+    </g>
+  
   
     </g>
   
@@ -4110,6 +4170,7 @@
   </g>
 
 </g>
+
   <!-- 7. Titre final -->
   <g class="final-title">
     <text

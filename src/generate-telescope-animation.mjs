@@ -463,28 +463,66 @@ function createMirrorDetails() {
 let rearParts = "";
 
 // 6.1 Armatures latérales.
+
 rearParts += animatedPart(
   `
-    <path
-      d="
-        M 390 330 L 300 810 L 510 1000
-        M 1410 330 L 1500 810 L 1290 1000
-      "
-      fill="none"
-      stroke="#17232e"
-      stroke-width="35"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
+    ${metallicSupport(
+      "M 390 330 L 300 810 L 510 1000",
+      35
+    )}
+
+    ${metallicSupport(
+      "M 1410 330 L 1500 810 L 1290 1000",
+      35
+    )}
   `,
   0.3
 );
+
 
 // 6.2 Supports inclinés.
 rearParts += animatedPart(
   beam(390, 330, 650, 940, 22),
   1.2
 );
+
+function metallicSupport(d, width = 35) {
+  return `
+    <g>
+      <!-- Ombre pour donner du relief -->
+      <path
+        d="${d}"
+        fill="none"
+        stroke="#101820"
+        stroke-width="${width + 7}"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        transform="translate(3 5)"
+      />
+
+      <!-- Corps métallique -->
+      <path
+        d="${d}"
+        fill="none"
+        stroke="url(#metal)"
+        stroke-width="${width}"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Reflet lumineux -->
+      <path
+        d="${d}"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity=".65"
+      />
+    </g>
+  `;
+}
 
 rearParts += animatedPart(
   beam(1410, 330, 1150, 940, 22),
@@ -1129,6 +1167,7 @@ const svg = `
 <g transform="translate(480 1130)">
   ${catMarkup}
 </g>
+
   <!-- 7. Titre final -->
   <g class="final-title">
     <text
