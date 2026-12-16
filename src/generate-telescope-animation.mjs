@@ -261,26 +261,48 @@ function createMirrorHousing() {
     />
 
   
-<!-- Surface Silver Leaf -->
-<ellipse
-  cx="0"
-  cy="0"
-  rx="106"
-  ry="84"
-  fill="url(#silverSurface)"
-  filter="url(#silverLeaf)"
-/>
 
-<!-- Reflets irréguliers -->
-<ellipse
-  cx="0"
-  cy="0"
-  rx="106"
-  ry="84"
-  fill="url(#silverReflection)"
-/>
 
-<!-- Fine bordure réfléchissante -->
+
+
+
+<!-- Définition de la limite elliptique -->
+<defs>
+  <clipPath id="silverMirrorClip">
+    <ellipse
+      cx="0"
+      cy="0"
+      rx="106"
+      ry="84"
+    />
+  </clipPath>
+</defs>
+
+<!-- Toute la texture reste enfermée dans l'ellipse -->
+<g clip-path="url(#silverMirrorClip)">
+
+  <!-- Surface Silver Leaf -->
+  <ellipse
+    cx="0"
+    cy="0"
+    rx="106"
+    ry="84"
+    fill="url(#silverSurface)"
+    filter="url(#silverLeaf)"
+  />
+
+  <!-- Reflets irréguliers -->
+  <ellipse
+    cx="0"
+    cy="0"
+    rx="106"
+    ry="84"
+    fill="url(#silverReflection)"
+  />
+
+</g>
+
+<!-- Bordure réfléchissante -->
 <ellipse
   cx="0"
   cy="0"
@@ -291,6 +313,7 @@ function createMirrorHousing() {
   stroke-opacity=".75"
   stroke-width="1.5"
 />
+
 
     <!-- Premier reflet lumineux courbé -->
     <path
