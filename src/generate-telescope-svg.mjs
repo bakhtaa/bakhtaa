@@ -235,6 +235,14 @@ function createMirror(index, position, image) {
             stop-opacity=".45"
           />
         </radialGradient>
+        <linearGradient id="silverRod" x1="0%" y1="0%" x2="100%" y2="0%">
+  <stop offset="0%" stop-color="#697780"/>
+  <stop offset="20%" stop-color="#dce2e6"/>
+  <stop offset="45%" stop-color="#ffffff"/>
+  <stop offset="65%" stop-color="#aab4bc"/>
+  <stop offset="85%" stop-color="#eef1f3"/>
+  <stop offset="100%" stop-color="#697780"/>
+</linearGradient>
       </defs>
 
       <!-- Corps extérieur de la cellule -->
