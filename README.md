@@ -134,7 +134,7 @@ Here are some ideas to get you started:
 
 <p align="center">
   <img
-    src="./dist/telescope-with-cat.gif"
+    src="./dist/telescope-galaxies-animated.svg"
     width="850"
     alt="Giant Magellan Telescope assembly animation"
   />
