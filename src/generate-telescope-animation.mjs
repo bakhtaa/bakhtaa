@@ -694,7 +694,7 @@ const svg = `
       font-size="36"
       letter-spacing="7"
     >
-      GIANT MAGELLAN TELESCOPE
+    
     </text>
 
     <text
@@ -706,7 +706,7 @@ const svg = `
       font-size="17"
       letter-spacing="4"
     >
-      SEVEN MIRRORS · SEVEN GALAXIES
+     
     </text>
   </g>
 
