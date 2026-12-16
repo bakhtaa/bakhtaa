@@ -954,6 +954,7 @@ const animationStyles = `
 /* --------------------------------------------------
    Chat noir : promenade devant le télescope
 -------------------------------------------------- */
+/*
 
 .cat-patrol {
   opacity: 0;
@@ -1047,8 +1048,9 @@ const animationStyles = `
     transform: rotate(18deg);
   }
 }
-
+*/
 `
+
 ;
 
 // --------------------------------------------------
