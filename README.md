@@ -1,7 +1,5 @@
 ## Marhbe Bik 👋
 
- a lifelong learner guided by curiosity and a keen eye for detail. 
-
 
 ## 🌩️ Tech Stack
 <!--
@@ -114,6 +112,8 @@ Here are some ideas to get you started:
 ![GitHub](https://img.shields.io/badge/GITHUB-0E0E52?style=for-the-badge\&logo=github\&logoColor=white)
 ![GitLab](https://img.shields.io/badge/GITLAB-FB6F92?style=for-the-badge\&logo=gitlab\&logoColor=white)
 
+
+ a lifelong learner guided by curiosity and a keen eye for detail. 
 
 <div align="center">
 
