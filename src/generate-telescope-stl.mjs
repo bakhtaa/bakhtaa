@@ -106,33 +106,53 @@ function addBox(vertices) {
 // 3. CYLINDERS ALONG THE Z AXIS
 // ==================================================
 
-function addCylinder(cx, cy, radius, z0, z1) {
-  for (let i = 0; i < SEGMENTS; i++) {
-    const a1 = i / SEGMENTS * Math.PI * 2;
-    const a2 = (i + 1) / SEGMENTS * Math.PI * 2;
+function addCylinder(cx, cy, radius, z0, z1, segments = SEGMENTS) {
+  for (let i = 0; i < segments; i++) {
+    const a1 = (i / segments) * Math.PI * 2;
+    const a2 = ((i + 1) / segments) * Math.PI * 2;
 
-    const p1 = [
-      cx + Math.cos(a1) * radius,
-      cy + Math.sin(a1) * radius
-    ];
+    const p1 = [cx + Math.cos(a1) * radius, cy + Math.sin(a1) * radius, z0];
+    const p2 = [cx + Math.cos(a2) * radius, cy + Math.sin(a2) * radius, z0];
+    const p3 = [cx + Math.cos(a2) * radius, cy + Math.sin(a2) * radius, z1];
+    const p4 = [cx + Math.cos(a1) * radius, cy + Math.sin(a1) * radius, z1];
 
-    const p2 = [
-      cx + Math.cos(a2) * radius,
-      cy + Math.sin(a2) * radius
-    ];
+    addQuad(p1, p2, p3, p4);
 
-    const b1 = [...p1, z0];
-    const b2 = [...p2, z0];
-    const t1 = [...p1, z1];
-    const t2 = [...p2, z1];
-
-    addQuad(b1, b2, t2, t1);
-
-    addTriangle([cx, cy, z1], t1, t2);
-    addTriangle([cx, cy, z0], b2, b1);
+    addTriangle([cx, cy, z1], p4, p3);
+    addTriangle([cx, cy, z0], p2, p1);
   }
 }
 
+function addRing(cx, cy, innerRadius, outerRadius, z0, z1, segments = 8) {
+  for (let i = 0; i < segments; i++) {
+    const a1 = (i / segments) * Math.PI * 2;
+    const a2 = ((i + 1) / segments) * Math.PI * 2;
+
+    const ob1 = [cx + Math.cos(a1) * outerRadius, cy + Math.sin(a1) * outerRadius, z0];
+    const ob2 = [cx + Math.cos(a2) * outerRadius, cy + Math.sin(a2) * outerRadius, z0];
+
+    const ot1 = [ob1[0], ob1[1], z1];
+    const ot2 = [ob2[0], ob2[1], z1];
+
+    const ib1 = [cx + Math.cos(a1) * innerRadius, cy + Math.sin(a1) * innerRadius, z0];
+    const ib2 = [cx + Math.cos(a2) * innerRadius, cy + Math.sin(a2) * innerRadius, z0];
+
+    const it1 = [ib1[0], ib1[1], z1];
+    const it2 = [ib2[0], ib2[1], z1];
+
+    // Face extérieure
+    addQuad(ob1, ob2, ot2, ot1);
+
+    // Face intérieure
+    addQuad(ib2, ib1, it1, it2);
+
+    // Face supérieure
+    addQuad(ot1, ot2, it2, it1);
+
+    // Face inférieure
+    addQuad(ob2, ob1, ib1, ib2);
+  }
+}
 // ==================================================
 // 4. BEAM BETWEEN ANY TWO 3D POINTS
 // ==================================================
@@ -298,6 +318,34 @@ for (const mirror of mirrors) {
     -7,
     0
   );
+
+    // Bague de fixation autour du miroir
+  addRing(
+    mirror.x,
+    mirror.y,
+    46,
+    51,
+    -8,
+    -5,
+    8
+  );
+
+  // Quatre boulons de fixation
+  for (let j = 0; j < 4; j++) {
+    const angle = (j * Math.PI / 2) + Math.PI / 4;
+
+    const boltX = mirror.x + Math.cos(angle) * 53;
+    const boltY = mirror.y + Math.sin(angle) * 53;
+
+    addCylinder(
+      boltX,
+      boltY,
+      2.2,
+      -5,
+      -2,
+      6
+    );
+  }
 }
 
 // Rear radial support beams.
