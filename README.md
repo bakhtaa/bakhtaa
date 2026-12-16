@@ -1,9 +1,7 @@
 ## Marhbe Bik 👋
 
  a lifelong learner guided by curiosity and a keen eye for detail. 
-<div align="center">
-<img src="./dist/cluster-stars.svg"   width="1200" height="400" alt="njoum lil" />
-</div>
+
 
 ## 🌩️ Tech Stack
 <!--
