@@ -6,7 +6,8 @@
     "generate": "node src/generate.mjs",
     "build:stars": "node src/generate-stars.mjs",
     "build:telescope": "node src/generate-telescope.mjs",
-    "build:telescope-stl": "node src/generate-telescope-stl.mjs"
+    "build:telescope-stl": "node src/generate-telescope-stl.mjs",
+    "build:telescope-svg": "node src/generate-telescope-svg.mjs"
   },
   "dependencies": {
     "gifenc": "^1.0.3",
