@@ -117,7 +117,7 @@ function animatedPart(content, delay, extraClass = "") {
 // 3. Configuration des sept miroirs
 // --------------------------------------------------
 
-const orbitRadius = 170;
+const orbitRadius = 185;
 
 const mirrorPositions = [
   { x: 0, y: 0 },
@@ -247,143 +247,75 @@ for (let i = 1; i <= 6; i++) {
 
 // A. Cellule métallique vide.
 
-function createMirrorHousing() {
+function createMirrorHousing(index) {
   return `
-    <!-- Corps extérieur du miroir -->
+    <!-- Corps extérieur renforcé -->
     <ellipse
       cx="0"
-      cy="9"
-      rx="119"
-      ry="96"
+      cy="10"
+      rx="145"
+      ry="116"
       fill="#101923"
       stroke="#394a59"
-      stroke-width="12"
+      stroke-width="13"
     />
 
-  
-
-
-
-
-
-<!-- Définition de la limite elliptique -->
-<defs>
-  <clipPath id="silverMirrorClip">
+    <!-- Surface intérieure de la cellule -->
     <ellipse
       cx="0"
       cy="0"
-      rx="106"
-      ry="84"
-    />
-  </clipPath>
-</defs>
-
-<!-- Toute la texture reste enfermée dans l'ellipse -->
-<g clip-path="url(#silverMirrorClip)">
-
-  <!-- Surface Silver Leaf -->
-  <ellipse
-    cx="0"
-    cy="0"
-    rx="106"
-    ry="84"
-    fill="url(#silverSurface)"
-    filter="url(#silverLeaf)"
-  />
-
-  <!-- Reflets irréguliers -->
-  <ellipse
-    cx="0"
-    cy="0"
-    rx="106"
-    ry="84"
-    fill="url(#silverReflection)"
-  />
-
-</g>
-
-<!-- Bordure réfléchissante -->
-<ellipse
-  cx="0"
-  cy="0"
-  rx="106"
-  ry="84"
-  fill="none"
-  stroke="#ffffff"
-  stroke-opacity=".75"
-  stroke-width="1.5"
-/>
-
-
-    <!-- Premier reflet lumineux courbé -->
-    <path
-      d="M -77 -35 Q -5 -91 75 -38"
-      fill="none"
-      stroke="#ffffff"
-      stroke-width="8"
-      stroke-linecap="round"
-      opacity=".38"
+      rx="132"
+      ry="105"
+      fill="#aeb8c0"
     />
 
-    <!-- Reflet secondaire -->
-    <path
-      d="M -72 -23 Q -15 -63 48 -34"
-      fill="none"
-      stroke="#e8f2f7"
-      stroke-width="3"
-      stroke-linecap="round"
-      opacity=".32"
-    />
-
-    <!-- Reflet diffus sur la partie inférieure -->
+    <!-- Reflets métalliques -->
     <ellipse
-      cx="24"
-      cy="42"
-      rx="55"
-      ry="13"
-      fill="#d8e8f0"
-      opacity=".09"
-      transform="rotate(-15 24 42)"
+      cx="0"
+      cy="0"
+      rx="132"
+      ry="105"
+      fill="url(#silverSurface)"
+      opacity=".75"
     />
 
     <!-- Bague métallique extérieure -->
     <ellipse
       cx="0"
       cy="0"
-      rx="113"
-      ry="90"
+      rx="140"
+      ry="111"
       fill="none"
       stroke="url(#metal)"
-      stroke-width="13"
+      stroke-width="14"
     />
 
-    <!-- Bordure métallique intérieure -->
+    <!-- Bordure intérieure -->
     <ellipse
       cx="0"
       cy="0"
-      rx="108"
-      ry="86"
+      rx="132"
+      ry="105"
       fill="none"
-      stroke="#e0e9ef"
-      stroke-opacity=".65"
+      stroke="#ffffff"
+      stroke-opacity=".8"
       stroke-width="2"
     />
   `;
 }
-
 
 // B. Surface optique contenant la photographie.
 function createMirrorPhoto(index, image) {
   return `
     <defs>
       <clipPath id="mirrorClip${index}">
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="106"
-          ry="84"
-        />
-      </clipPath>
+  <ellipse
+    cx="0"
+    cy="0"
+    rx="132"
+    ry="105"
+  />
+</clipPath>
 
       <radialGradient id="glass${index}">
         <stop
@@ -408,21 +340,21 @@ function createMirrorPhoto(index, image) {
 
     <!-- Photographie astronomique -->
     <image
-      href="${image}"
-      x="-106"
-      y="-84"
-      width="212"
-      height="168"
-      preserveAspectRatio="xMidYMid slice"
-      clip-path="url(#mirrorClip${index})"
-    />
+  href="${image}"
+  x="-132"
+  y="-105"
+  width="264"
+  height="210"
+  preserveAspectRatio="xMidYMid slice"
+  clip-path="url(#mirrorClip${index})"
+/>
 
     <!-- Reflet optique -->
     <ellipse
       cx="0"
       cy="0"
-      rx="106"
-      ry="84"
+    rx="132"
+ry="105"
       fill="url(#glass${index})"
       pointer-events="none"
     />
@@ -434,21 +366,21 @@ function createMirrorDetails() {
   return `
     <!-- Anneau intérieur -->
     <ellipse
-      cx="0"
-      cy="0"
-      rx="106"
-      ry="84"
-      fill="none"
-      stroke="#c9d6df"
-      stroke-opacity=".8"
-      stroke-width="2"
-    />
+  cx="0"
+  cy="0"
+  rx="132"
+  ry="105"
+  fill="none"
+  stroke="#c9d6df"
+  stroke-opacity=".8"
+  stroke-width="2"
+/>
 
     <!-- Fixations -->
     ${Array.from({ length: 8 }, (_, i) => {
       const angle = (i * Math.PI) / 4;
-      const bx = Math.cos(angle) * 114;
-      const by = Math.sin(angle) * 91;
+      const bx = Math.cos(angle) * 140;
+const by = Math.sin(angle) * 111;
 
       return bolt(bx, by, 4);
     }).join("")}
@@ -591,27 +523,109 @@ const baseMarkup = `
 // 8. Anneau principal
 // --------------------------------------------------
 
+// --------------------------------------------------
+// 8. Plaque principale Silver Glitter
+// --------------------------------------------------
+
 const mirrorFrame = `
+  <defs>
+    <clipPath id="mainPlateClip">
+      <ellipse
+        cx="0"
+        cy="0"
+        rx="370"
+        ry="320"
+      />
+    </clipPath>
+  </defs>
+
+  <!-- Corps extérieur de la plaque -->
   <ellipse
     cx="0"
     cy="0"
-    rx="310"
-    ry="270"
-    fill="#121c26"
+    rx="390"
+    ry="340"
+    fill="#111923"
     stroke="url(#metal)"
-    stroke-width="26"
+    stroke-width="25"
   />
 
+  <!-- Surface intérieure argentée -->
+  <g clip-path="url(#mainPlateClip)">
+
+    <!-- Base métallique -->
+    <rect
+      x="-400"
+      y="-350"
+      width="800"
+      height="700"
+      fill="url(#silverSurface)"
+      filter="url(#silverLeaf)"
+    />
+
+    <!-- Reflets lumineux -->
+    <ellipse
+      cx="-100"
+      cy="-130"
+      rx="340"
+      ry="210"
+      fill="url(#silverReflection)"
+      opacity=".75"
+    />
+
+    <!-- Texture scintillante -->
+    <rect
+      x="-400"
+      y="-350"
+      width="800"
+      height="700"
+      fill="url(#glitterPattern)"
+      opacity=".85"
+    />
+
+    <!-- Reflet métallique supplémentaire -->
+    <path
+      d="M -380 -160 Q 0 -350 380 -160"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="5"
+      opacity=".25"
+    />
+  </g>
+
+  <!-- Anneau métallique intérieur -->
   <ellipse
     cx="0"
     cy="0"
-    rx="287"
-    ry="247"
+    rx="370"
+    ry="320"
     fill="none"
-    stroke="#d1dce3"
-    stroke-opacity=".55"
-    stroke-width="5"
+    stroke="#ffffff"
+    stroke-opacity=".8"
+    stroke-width="4"
   />
+
+  <!-- Anneau extérieur -->
+  <ellipse
+    cx="0"
+    cy="0"
+    rx="390"
+    ry="340"
+    fill="none"
+    stroke="url(#metal)"
+    stroke-width="12"
+  />
+
+  <!-- Fixations périphériques -->
+  ${Array.from({ length: 24 }, (_, i) => {
+    const angle = (i * Math.PI * 2) / 24;
+
+    return bolt(
+      Math.cos(angle) * 380,
+      Math.sin(angle) * 330,
+      5
+    );
+  }).join("")}
 `;
 
 
@@ -1112,6 +1126,19 @@ const svg = `
   <stop offset="45%" stop-color="#ffffff" stop-opacity=".12"/>
   <stop offset="100%" stop-color="#202a32" stop-opacity=".35"/>
 </radialGradient>
+<!-- Motif de fines particules argentées -->
+<pattern
+  id="glitterPattern"
+  width="24"
+  height="24"
+  patternUnits="userSpaceOnUse"
+>
+  <circle cx="3" cy="5" r="1.1" fill="#ffffff" opacity=".9"/>
+  <circle cx="15" cy="3" r=".7" fill="#ffffff" opacity=".7"/>
+  <circle cx="21" cy="13" r="1.2" fill="#ffffff" opacity=".8"/>
+  <circle cx="8" cy="18" r=".8" fill="#ffffff" opacity=".65"/>
+  <circle cx="17" cy="22" r=".6" fill="#ffffff" opacity=".8"/>
+</pattern>
 
     <filter
       id="shadow"
