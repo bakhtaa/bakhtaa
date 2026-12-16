@@ -3,7 +3,7 @@
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1800"
      height="1450"
-     viewBox="0 0 1800 1450">
+     viewBox="180 180 1440 1160">
 
   <defs>
     <linearGradient id="background" x2="0" y2="1">
@@ -345,16 +345,16 @@
   <g transform="translate(900 485)">
     
   <ellipse
-    cx="900" cy="485"
-    rx="555" ry="440"
+    cx="0" cy="0"
+    rx="310" ry="270"
     fill="#121c26"
     stroke="url(#metal)"
     stroke-width="26"
   />
 
   <ellipse
-    cx="900" cy="485"
-    rx="532" ry="418"
+    cx="0" cy="0"
+    rx="287" ry="247"
     fill="none"
     stroke="#d1dce3"
     stroke-opacity=".55"

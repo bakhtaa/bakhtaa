@@ -61,6 +61,40 @@ const mirrorPositions = [
   { x: 0, y: 0 },
 ];
 
+// --------------------------------------------------
+// Armature de liaison des sept miroirs
+// --------------------------------------------------
+
+let mirrorSupports = "";
+
+// Six renforts reliant le miroir central
+// aux six miroirs périphériques.
+for (let i = 1; i < mirrorPositions.length; i++) {
+  const mirror = mirrorPositions[i];
+
+  mirrorSupports += beam(
+    0,
+    0,
+    mirror.x,
+    mirror.y,
+    15
+  );
+}
+
+// Anneau de renfort reliant les six miroirs périphériques.
+for (let i = 1; i <= 6; i++) {
+  const current = mirrorPositions[i];
+  const next = mirrorPositions[i === 6 ? 1 : i + 1];
+
+  mirrorSupports += beam(
+    current.x,
+    current.y,
+    next.x,
+    next.y,
+    11
+  );
+}
+
 for (let i = 0; i < 6; i++) {
   const angle = (i * Math.PI) / 3;
 
@@ -264,16 +298,16 @@ let mirrorFrame = "";
 
 mirrorFrame += `
   <ellipse
-    cx="900" cy="485"
-    rx="555" ry="440"
+    cx="0" cy="0"
+    rx="310" ry="270"
     fill="#121c26"
     stroke="url(#metal)"
     stroke-width="26"
   />
 
   <ellipse
-    cx="900" cy="485"
-    rx="532" ry="418"
+    cx="0" cy="0"
+    rx="287" ry="247"
     fill="none"
     stroke="#d1dce3"
     stroke-opacity=".55"
@@ -308,7 +342,7 @@ const svg = `
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="${WIDTH}"
      height="${HEIGHT}"
-     viewBox="0 0 ${WIDTH} ${HEIGHT}">
+     viewBox="180 180 1440 1160">
 
   <defs>
     <linearGradient id="background" x2="0" y2="1">
