@@ -773,38 +773,6 @@
     </g>
   
   
-    <g>
-      
-    <path
-      d="M 903 955 L 903 1065"
-      stroke="#111c27"
-      stroke-width="41"
-      stroke-linecap="round"
-      fill="none"
-    />
-  
-
-      
-    <path
-      d="M 900 950 L 900 1060"
-      stroke="url(#metal)"
-      stroke-width="38"
-      stroke-linecap="round"
-      fill="none"
-    />
-  
-
-      
-    <path
-      d="M 900 950 L 900 1060"
-      stroke="#d4e0e8"
-      stroke-width="2"
-      stroke-linecap="round"
-      fill="none"
-    />
-  
-    </g>
-  
 
     </g>
   
