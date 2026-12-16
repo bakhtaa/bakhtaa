@@ -8,10 +8,15 @@
     "build:telescope": "node src/generate-telescope.mjs",
     "build:telescope-stl": "node src/generate-telescope-stl.mjs",
     "build:telescope-svg": "node src/generate-telescope-svg.mjs",
-    "build:telescope-animation": "node src/generate-telescope-animation.mjs"
+    "build:telescope-animation": "node src/generate-telescope-animation.mjs",
+    "build:cat": "node src/generate-cat-gif.mjs",
+    "build:final-scene": "node src/generate-final-scene.mjs"
   },
   "dependencies": {
     "gifenc": "^1.0.3",
     "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
   }
 }
