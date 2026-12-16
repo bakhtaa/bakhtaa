@@ -246,17 +246,81 @@ for (let i = 1; i <= 6; i++) {
  // --------------------------------------------------
 
 // A. Cellule métallique vide.
+
 function createMirrorHousing() {
   return `
-    <!-- Corps extérieur -->
+    <!-- Corps extérieur du miroir -->
     <ellipse
       cx="0"
       cy="9"
       rx="119"
       ry="96"
-      fill="#111b25"
+      fill="#101923"
       stroke="#394a59"
       stroke-width="12"
+    />
+
+  
+<!-- Surface Silver Leaf -->
+<ellipse
+  cx="0"
+  cy="0"
+  rx="106"
+  ry="84"
+  fill="url(#silverSurface)"
+  filter="url(#silverLeaf)"
+/>
+
+<!-- Reflets irréguliers -->
+<ellipse
+  cx="0"
+  cy="0"
+  rx="106"
+  ry="84"
+  fill="url(#silverReflection)"
+/>
+
+<!-- Fine bordure réfléchissante -->
+<ellipse
+  cx="0"
+  cy="0"
+  rx="106"
+  ry="84"
+  fill="none"
+  stroke="#ffffff"
+  stroke-opacity=".75"
+  stroke-width="1.5"
+/>
+
+    <!-- Premier reflet lumineux courbé -->
+    <path
+      d="M -77 -35 Q -5 -91 75 -38"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="8"
+      stroke-linecap="round"
+      opacity=".38"
+    />
+
+    <!-- Reflet secondaire -->
+    <path
+      d="M -72 -23 Q -15 -63 48 -34"
+      fill="none"
+      stroke="#e8f2f7"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".32"
+    />
+
+    <!-- Reflet diffus sur la partie inférieure -->
+    <ellipse
+      cx="24"
+      cy="42"
+      rx="55"
+      ry="13"
+      fill="#d8e8f0"
+      opacity=".09"
+      transform="rotate(-15 24 42)"
     />
 
     <!-- Bague métallique extérieure -->
@@ -270,19 +334,20 @@ function createMirrorHousing() {
       stroke-width="13"
     />
 
-    <!-- Bordure métallique -->
+    <!-- Bordure métallique intérieure -->
     <ellipse
       cx="0"
       cy="0"
       rx="108"
       ry="86"
       fill="none"
-      stroke="#d2dce3"
-      stroke-opacity=".55"
+      stroke="#e0e9ef"
+      stroke-opacity=".65"
       stroke-width="2"
     />
   `;
 }
+
 
 // B. Surface optique contenant la photographie.
 function createMirrorPhoto(index, image) {
@@ -679,6 +744,54 @@ const svg = `
       <stop offset="50%" stop-color="#778a98"/>
       <stop offset="100%" stop-color="#273844"/>
     </linearGradient>
+
+<!-- Texture argentée avec variations métalliques -->
+<filter
+  id="silverLeaf"
+  x="-15%"
+  y="-15%"
+  width="130%"
+  height="130%"
+>
+  <feTurbulence
+    type="fractalNoise"
+    baseFrequency="0.035"
+    numOctaves="3"
+    seed="8"
+    result="texture"
+  />
+
+  <feColorMatrix
+    in="texture"
+    type="saturate"
+    values="0"
+    result="silverTexture"
+  />
+
+  <feBlend
+    in="SourceGraphic"
+    in2="silverTexture"
+    mode="soft-light"
+  />
+</filter>
+
+<!-- Reflets argentés -->
+<linearGradient id="silverSurface" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#ffffff"/>
+  <stop offset="12%" stop-color="#c8cdd1"/>
+  <stop offset="27%" stop-color="#f8f9fa"/>
+  <stop offset="43%" stop-color="#929ba2"/>
+  <stop offset="58%" stop-color="#eef1f3"/>
+  <stop offset="76%" stop-color="#aab2b8"/>
+  <stop offset="90%" stop-color="#f7f8f9"/>
+  <stop offset="100%" stop-color="#858e95"/>
+</linearGradient>
+
+<radialGradient id="silverReflection" cx="35%" cy="25%" r="75%">
+  <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+  <stop offset="45%" stop-color="#ffffff" stop-opacity=".12"/>
+  <stop offset="100%" stop-color="#202a32" stop-opacity=".35"/>
+</radialGradient>
 
     <filter
       id="shadow"
